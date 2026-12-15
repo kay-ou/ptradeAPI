@@ -4,6 +4,7 @@
 
 | 目的 | 入口 |
 |---|---|
+| 编写并校验券商 Ptrade 策略 | [策略技能](../skills/ptrade-strategy/SKILL.md) |
 | 查一个 API 的签名、使用场景和版本差异 | [API 名称索引](api-index.md) |
 | 按交易、行情、财务等功能阅读 | [中文 API 参考](api-reference/README.md) · [English API reference](api-reference-en/README.md) |
 | 核对社区、国盛、东莞、山西之间的差异 | [四版本对照](versions/comparison.md) |

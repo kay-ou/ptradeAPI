@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ptrade 策略兼容约束"
+  short_description: "Write Ptrade strategies from broker contracts, then validate"
+  default_prompt: "Use $ptrade-strategy to write or review this strategy against the target broker API documentation and validate it before running."
