@@ -32,7 +32,7 @@
 |---------|---------|---------|
 | [下单交易](stock-trading.md#基础下单函数) | [期货交易](futures.md) | [系统设置](settings.md) |
 | [获取行情](market-data.md#历史行情) | [期权交易](options.md) | [财务数据](financial-data.md) |
-| [查询持仓](stock-trading.md#持仓查询) | [融资融券](margin-trading.md) | [基础信息](basic-info.md) |
+| [查询持仓](stock-trading.md) | [融资融券](margin-trading.md) | [基础信息](basic-info.md) |
 | [技术指标](technical-indicators.md) | [股票信息](stock-info.md) | [工具函数](utilities.md) |
 
 ### 按交易类型
@@ -48,12 +48,7 @@
 
 ## 📖 版本说明
 
-本API文档基于三个主要版本整理：
-- **东莞证券版本** (V041) - 功能最全，包含最新特性
-- **国盛证券版本** (V016) - 稳定标准版本
-- **社区维护版本** (V005) - 社区增强版本
-
-> 💡 **提示**: 不同版本间存在接口差异，详见 [版本差异对比](../version-differences.md)
+本项目保存社区 V005、国盛 V016、东莞 V041、山西 V03.000 四版本原文。功能参考用于学习；版本特定签名和返回值通过 [API 名称索引](../api-index.md) 和 [四版本对照](../versions/comparison.md) 核对。
 
 ## 🔗 相关文档
 

@@ -1,5 +1,7 @@
 # Technical Indicators API
 
+> Version check: [API index](../api-index.md) · [four-version comparison](../versions/comparison.md). Verify version-specific behavior against its original document.
+
 > 📖 **Navigation**: [API Documentation Home](README.md) | [Market Data](market-data.md) | [Stock Trading](stock-trading.md) | [Strategy Examples](../examples.md)
 
 This document introduces API functions related to technical indicator calculations, including commonly used technical indicators such as MACD, KDJ, RSI, CCI, etc.

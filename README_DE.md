@@ -20,15 +20,15 @@
 
 Ptrade ist eine von Hundsun Electronics entwickelte quantitative Handels-API-Plattform, die von mehreren Wertpapierfirmen übernommen und angepasst wird. Dieses Projekt dokumentiert vier Hauptversionen:
 
-- **Shanxi Securities / Hundsun Research Platform** (PBOXQT1.0V202202.03.000) — Neueste Vollversion
-- **Dongguan Securities** (PBOXQT1.0V202202.01.041) — Neueste Funktionsversion
-- **Guosheng Securities** (PBOXQT1.0V202202.01.016) — Stabile Standardversion
-- **Community-Version** (PBOXQT1.0V202202.00.005) — Community-erweiterte Version
+- **Shanxi Securities / Hundsun Research Platform** (PBOXQT1.0V202202.03.000)
+- **Dongguan Securities** (PBOXQT1.0V202202.01.041)
+- **Guosheng Securities** (PBOXQT1.0V202202.01.016)
+- **Community-Version** (PBOXQT1.0V202202.00.005)
 
 ## ✨ Projektmerkmale
 
 ### 📊 Versionsvergleich auf Basis realer API-Dokumentation
-- Technische Unterschiede durch Vergleich dreier Versionsdokumente entdeckt
+- Technische Unterschiede durch Vergleich vier Versionsdokumente entdeckt
 - Detaillierte Analyse der Funktionsaufrufe und Rückgabewerte
 - Upgrade-Leitfaden und Kompatibilitätsempfehlungen
 
@@ -52,14 +52,14 @@ Ptrade ist eine von Hundsun Electronics entwickelte quantitative Handels-API-Pla
 ### 1. Version auswählen
 Wählen Sie die passende Version basierend auf Ihrer Broker-Umgebung:
 
-| Broker | Version | Merkmale | Empfohlen für |
-|--------|---------|----------|---------------|
-| **Shanxi Securities** | V202 | Vollständige Funktionen, neueste Version, Python 3.11 | Professioneller Handel, vollständige API benötigt |
-| **Dongguan Securities** | V041 | Neueste Funktionen, volle Unterstützung | Professioneller Handel, neueste Features benötigt |
-| **Guosheng Securities** | V016 | Stabil und zuverlässig, Standardfunktionen | Produktionsumgebung, Stabilität bevorzugt |
-| **Community** | V005 | Lernfreundlich, umfangreiche Beispiele | Studium & Forschung, Funktionserkundung |
+| Broker | Archivierte Version |
+|---|---|
+| Shanxi Securities | PBOXQT1.0V202202.03.000 |
+| Dongguan Securities | PBOXQT1.0V202202.01.041 |
+| Guosheng Securities | PBOXQT1.0V202202.01.016 |
+| Community | PBOXQT1.0V202202.00.005 |
 
-👉 **Unsicher?** Sehen Sie den [Versionsauswahl-Leitfaden](docs/getting-started/README.md) oder den [Detaillierten Versionsvergleich](docs/versions/version-comparison-table.md)
+👉 **Unsicher?** Sehen Sie den [Versionsauswahl-Leitfaden](docs/getting-started/README.md) oder den [Detaillierten Versionsvergleich](docs/versions/comparison.md)
 
 ### 2. Einstiegspunkt nach Bedarf wählen
 
@@ -76,7 +76,7 @@ Wählen Sie die passende Version basierend auf Ihrer Broker-Umgebung:
 #### ⚖️ Versionsunterschiede vergleichen
 - [🔍 Versionsvergleich](docs/version-differences.md) — Analyse der technischen Hauptunterschiede
 - [📊 Versionsdetails](docs/versions/) — Vollständiger Funktionsvergleich und Auswahlleitfaden
-- [📄 Originaldokumente](docs/original/) — Vollständige Original-API-Dokumentation aller drei Versionen
+- [📄 Originaldokumente](docs/original/) — Vollständige Original-API-Dokumentation aller vier Versionen
 
 #### ❓ Probleme
 - [🔧 Erweiterte Funktionen und FAQ](docs/advanced/) — Häufige Fragen, Bibliotheken, Versionsänderungen
@@ -87,6 +87,7 @@ Wählen Sie die passende Version basierend auf Ihrer Broker-Umgebung:
 ```
 docs/
 ├── README.md              # 📚 Haupteinstieg der Dokumentation
+├── api-index.md           # API name / version index
 ├── getting-started/       # 🎓 Einstiegsanleitung
 │   ├── README.md          # Einstiegsnavigation
 │   ├── quick-start.md     # Schnellstart
@@ -102,7 +103,8 @@ docs/
 ├── industry-concept-data.md # 📊 Branchen-/Konzeptdaten
 ├── versions/              # ⚖️ Versionsinformationen und Vergleich
 │   ├── README.md          # Versionsauswahl-Leitfaden
-│   ├── version-comparison-table.md # Funktionsvergleichstabelle
+│   ├── api-inventory.json # Generated version inventory
+│   ├── comparison.md # Funktionsvergleichstabelle
 │   └── ...               # Weitere Versionsdokumente
 ├── version-differences.md # 🔍 Versionsunterschiede
 ├── original/              # 📄 Originaldokumente
@@ -116,28 +118,14 @@ docs/
     └── ...               # Weitere erweiterte Dokumente
 ```
 
-## 🔍 Wichtige Erkenntnisse
+## 🔍 Überprüfte Versionsunterschiede
 
-### Wesentliche technische Unterschiede
-Durch Vergleich der tatsächlichen API-Dokumentation der drei Versionen wurden folgende wichtige Unterschiede festgestellt:
+- Alle vier Archive dokumentieren `Order.status` als Zeichenkette sowie MACD, KDJ, RSI und CCI.
+- Rückgabeformate für mehrere Aktien und `is_dict`-Parameter unterscheiden sich je nach Version und Python-Umgebung.
+- API-Schreibweisen, erlaubte Aufrufphasen und Finanzdatenparameter müssen versionsbezogen geprüft werden.
+- Widersprüche zwischen Deklarationen und Beispielen bleiben ausdrücklich dokumentiert.
 
-#### 1. Auftragsstatusfeld-Typänderung ⚠️ (Wichtigste)
-```python
-# V005: int-Typ
-if order.status == 8:
-
-# V016/V041: str-Typ
-if order.status == '8':
-```
-
-#### 2. Versionsexklusive Funktionen
-- **V005 exklusiv**: WeChat-Work-Push, Kapitaltransfer, E-Mail-Einstellungen
-- **V016 fehlt**: WeChat Work, Wandelanleihen-Schnittstellen, Margin-Trading-Abfrage
-- **V041 vollständig**: Alle neuen Funktionen und neueste Feldaktualisierungen
-
-#### 3. Technische Indikatoren
-- **V005**: Manuelle MACD-Berechnung erforderlich
-- **V016/V041**: Eingebaut `get_MACD()`, `get_KDJ()`, `get_RSI()`, `get_CCI()`
+Der [API-Namensindex](docs/api-index.md) verlinkt Signaturen und Originalabschnitte; der [Vier-Versionen-Vergleich](docs/versions/comparison.md) erläutert Verhaltensunterschiede.
 
 ## 📖 Nutzungsleitfaden
 
@@ -184,6 +172,6 @@ MIT-Lizenz — Siehe [LICENSE](LICENSE).
 
 ---
 
-> **Letzte Aktualisierung**: Dezember 2024
+> **Letzte Aktualisierung**: Dezember 2026
 > **Wartungsstatus**: Aktiv gepflegt
-> **Dokumentationsversion**: Basierend auf tatsächlicher API-Dokumentation dreier Hauptversionen
+> **Dokumentationsversion**: Basierend auf tatsächlicher API-Dokumentation vier Hauptversionen

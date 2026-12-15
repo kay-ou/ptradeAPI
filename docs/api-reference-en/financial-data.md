@@ -1,5 +1,7 @@
 # Financial Data API
 
+> Version check: [API index](../api-index.md) · [four-version comparison](../versions/comparison.md). Verify version-specific behavior against its original document.
+
 Detailed financial data interface documentation based on community-maintained version.
 
 ## 📊 Financial Data Table Classification

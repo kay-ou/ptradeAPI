@@ -1,214 +1,52 @@
-# 版本技术差异对比
+# 四版本 API 对照
 
-基于实际API文档分析的三个版本间具体技术差异。
+对照社区 V005、国盛 V016、东莞 V041、山西 V03.000 的原文。以下结论不使用“版本越新越全”或“完全兼容”作为前提。
 
-## 📊 版本信息
+| 版本 | 完整版本号 | 原文 |
+|---|---|---|
+| 社区 V005 | PBOXQT1.0V202202.00.005 | [社区](../original/Ptrade社区.md) |
+| 国盛 V016 | PBOXQT1.0V202202.01.016 | [国盛](../original/Ptrade国盛.md) |
+| 东莞 V041 | PBOXQT1.0V202202.01.041 | [东莞](../original/Ptrade东莞.md) |
+| 山西 V03.000 | PBOXQT1.0V202202.03.000 | [山西](../original/Ptrade山西.md) |
 
-| 版本号 | 券商/维护方 | 特点 |
-|--------|-------------|------|
-| PBOXQT1.0V202202.01.041 | 东莞证券 | 最新版本，功能最全 |
-| PBOXQT1.0V202202.01.016 | 国盛证券 | 稳定版本，生产适用 |
-| PBOXQT1.0V202202.00.005 | 社区维护 | 早期版本，功能丰富 |
+## 行情返回值
 
-## 🔧 关键技术差异
+| 场景 | 社区 | 国盛 | 东莞 | 山西 |
+|---|---|---|---|---|
+| 股票字符串，单字段或多字段 | DataFrame，行情字段列 | 同左 | 同左 | 同左 |
+| 股票列表，Python 3.11 | 带 `code` 列的长表 | 单字段为股票列，多字段为 Panel | 同国盛 | 带 `code` 列的长表 |
+| `get_history(is_dict=True)` | 数组字典 | 原文没有此参数 | 数组字典 | 数组字典 |
+| `get_price(is_dict=True)` | 数组字典 | 原文没有此参数 | 原文没有此参数 | 数组字典 |
+| `unlimited` 字段 | 浮点 | 浮点 | 浮点 | 整数 |
 
-### 1. 委托状态字段类型变化 ⚠️
-**影响**: 代码兼容性问题
-```python
-# V005 (社区维护版本)
-if order.status == 8:  # int类型
+单元素列表仍按多股票请求处理，不能与股票字符串混用。社区和山西原文另列出 Python 3.5 的旧返回形式，移植时要同时核对 Python 版本。
 
-# V016/V041 (国盛/东莞证券)
-if order.status == '8':  # str类型
-```
+四份原文都列出分钟、日、周、月、季、年等周期；旧说明中“社区只有 1d/1m”的结论与原文不符。
 
-### 2. get_snapshot() 返回字段差异
-**V005**: 基础字段
-**V016**: 新增字段
-```python
-snapshot = get_snapshot('000001.XSHE')
-wavg_px = snapshot['wavg_px']        # 加权平均价
-px_change_rate = snapshot['px_change_rate']  # 涨跌幅
-```
-**V041**: 进一步新增
-```python
-business_amount_in = snapshot['business_amount_in']    # 内盘成交量
-business_amount_out = snapshot['business_amount_out']  # 外盘成交量
-```
+## 工具和命名
 
-### 3. 数据频率支持差异
-**V005**: 基础频率 (1d, 1m)
-**V016/V041**: 新增支持
-```python
-# 新增支持的频率
-get_price('000001.XSHE', frequency='5m')   # 5分钟
-get_price('000001.XSHE', frequency='15m')  # 15分钟
-get_price('000001.XSHE', frequency='30m')  # 30分钟
-get_price('000001.XSHE', frequency='60m')  # 60分钟
-get_price('000001.XSHE', frequency='120m') # 120分钟
-```
+| 项目 | 社区 | 国盛 | 东莞 | 山西 |
+|---|---|---|---|---|
+| MACD、KDJ、RSI、CCI | 均列出 | 均列出 | 均列出 | 均列出 |
+| `get_frequency` | `daily/minute` | 未列出 | 未列出 | `daily/minute` |
+| `get_business_type` | 小写业务类型 | 未列出 | 未列出 | 小写业务类型 |
+| `create_dir` 返回 | None | None | None | bool |
+| 信用资产查询 | `get_margin_assert` | `get_margin_assert` | `get_margin_assert` | `get_margin_asset` |
+| 逐笔成交查询 | `get_individual_transaction` | `get_individual_transcation` | `get_individual_transaction` | `get_individual_transaction` |
 
-### 4. 技术指标函数
-**V005**: 无内置技术指标
-**V016/V041**: 新增技术指标
-```python
-get_MACD(security, fastperiod, slowperiod, signalperiod)
-get_KDJ(security, fastk_period, slowk_period, slowd_period)
-get_RSI(security, timeperiod)
-get_CCI(security, timeperiod)
-```
+四份原文的 Order 字段说明均使用字符串委托状态。旧版变更记录提到 int 到 str 的历史变化，不能据此把当前社区文档的状态认定为 int。
 
-### 5. 期权交易支持
-**V005**: 不支持期权
-**V016**: 基础期权支持
-**V041**: 完整期权功能
-```python
-# V041 支持的期权功能
-buy_open(security, amount)      # 权利仓开仓
-sell_open(security, amount)     # 义务仓开仓
-option_exercise(security, amount)  # 期权行权
-```
+## 原文中需要保留的差异
 
-### 6. 版本独有功能差异
+- `get_history` 的签名写 `field='close'`，参数说明又写默认多个行情字段；不能忽略这个冲突。
+- `get_price` 写明不包含当天数据，周/月/季/年周期只支持 `end_date + count`，不支持 `start_date + end_date`。
+- `get_CCI` 同时出现 `get_CCI(close, n=14)` 声明和四数组调用示例，两个形式应分别核对。
+- 社区、山西的 `filter_stock_by_status` 说明限定在 `before_trading_start` 调用。
+- 财务主文档、分表文档的 `date_type`、位置参数和估值日期说明存在差异，详见 [财务版本说明](financial-data-comparison.md)。
+- 期货与期权的同名 `buy_open/sell_close/sell_open/buy_close` 不能仅按函数名合并；名称索引保留同名签名变体。
 
-**东莞证券 V041 独有**:
-```python
-get_cb_info()                 # 获取可转债基础信息 (V025新增)
-get_enslo_security_info()     # 融券头寸信息查询 (V025新增)
-get_ipo_stocks()              # 获取当日IPO申购标的 (V026新增)
-```
+## 迁移核对
 
-**国盛证券 V016 缺少**:
-```python
-# 以下功能在V016中不可用
-send_qywx()                   # 发送企业微信信息 (V006新增，V016无)
-get_cb_info()                 # 获取可转债基础信息 (V025新增，V016无)
-get_enslo_security_info()     # 融券头寸信息查询 (V025新增，V016无)
-get_ipo_stocks()              # 获取当日IPO申购标的 (V026新增，V016无)
-```
+先核对接口名称，再核对关键词参数、股票字符串/列表、返回字段类型、日期边界和调用阶段。某版本原文没有列出的扩展接口，需要在实际券商环境中另行确认。
 
-**社区维护 V005 独有**:
-```python
-set_email_info()              # 设置邮件信息
-get_frequency()               # 获取当前业务代码周期
-fund_transfer()               # 资金调拨
-get_business_type()           # 获取当前策略的业务类型
-filter_stock_by_status()      # 过滤指定状态的股票代码
-check_strategy()              # 检查策略内容
-market_fund_transfer()        # 市场间资金调拨
-```
-
-## 🔄 升级兼容性指南
-
-### 从 V005 升级到 V016/V041
-**必须修改的代码**:
-```python
-# 1. 委托状态判断
-# 旧代码
-if order.status == 8:
-    print("已成交")
-
-# 新代码
-if order.status == '8':
-    print("已成交")
-
-# 2. 检查新增字段可用性
-snapshot = get_snapshot('000001.XSHE')
-if 'wavg_px' in snapshot:
-    wavg_px = snapshot['wavg_px']
-```
-
-### 从 V016 升级到 V041
-**新增功能验证**:
-```python
-# 1. 测试期权功能
-try:
-    contracts = get_opt_contracts('510050.SS')
-    print("支持期权功能")
-except:
-    print("不支持期权功能")
-
-# 2. 测试新增行情字段
-snapshot = get_snapshot('000001.XSHE')
-if 'business_amount_in' in snapshot:
-    print("支持内盘成交量字段")
-```
-
-## 📋 版本选择建议
-
-### 生产环境推荐
-- **V016 (国盛证券)**: 稳定可靠，功能完整
-- **V041 (东莞证券)**: 最新功能，需要充分测试
-
-### 学习开发推荐
-- **V005 (社区维护)**: 功能丰富，文档详细，示例多
-
-### 功能需求对比
-
-| 功能需求 | V005 | V016 | V041 |
-|----------|------|------|------|
-| 基础股票交易 | ✅ | ✅ | ✅ |
-| 技术指标计算 | ❌ | ✅ | ✅ |
-| 期权交易 | ❌ | 基础 | 完整 |
-| 企业微信推送 | ✅ | ❌ | ❌ |
-| 可转债专门接口 | ✅ | ❌ | ❌ |
-| 多种数据频率 | 基础 | ✅ | ✅ |
-
-## ⚠️ 重要提醒
-
-1. **委托状态字段类型变化**是最重要的兼容性问题
-2. **不同券商可能有定制化差异**，即使版本号相同
-3. **建议在生产环境部署前充分测试**
-4. **保留策略备份**以便回滚
-
-## 🔒 平台限制和合规要求
-
-### 代码限制
-| 限制项 | V005 | V016 | V041 | 说明 |
-|--------|------|------|------|------|
-| **调包限制** | ❌ | ❌ | ❌ | 不支持调包和跨策略调用函数 |
-| **单文件限制** | ✅ | ✅ | ✅ | 一个策略只能在一个文件中实现 |
-| **OS模块** | ❌ | ❌ | ❌ | 无法使用os模块 |
-| **requests库** | ❌ | ❌ | ❌ | 不能使用requests |
-
-### 数据库连接限制
-| 功能 | V005 | V016 | V041 | 说明 |
-|------|------|------|------|------|
-| **本地数据库** | ❌ | ❌ | ❌ | 因合规要求不支持 |
-| **SQLite** | ✅ | ✅ | ✅ | 可上传db文件使用sqlite |
-| **外部API** | ❌ | ❌ | ❌ | 不支持连接外部数据源 |
-
-### 网络和通信限制
-| 功能 | V005 | V016 | V041 | 说明 |
-|------|------|------|------|------|
-| **邮件推送** | ✅ | ✅ | ✅ | 所有版本支持 |
-| **企业微信** | ✅ | ❌ | ✅ | 需要券商开通外网 |
-| **外网访问** | 🔶 | 🔶 | 🔶 | 由券商环境决定 |
-
-### 文件和存储限制
-| 限制项 | V005 | V016 | V041 | 限制说明 |
-|--------|------|------|------|----------|
-| **单文件大小** | 50M | 50M | 50M | 上传下载限制 |
-| **文件夹上传** | ❌ | ❌ | ❌ | 需逐个上传 |
-| **定时上传次数** | 有限 | 有限 | 有限 | 由券商配置决定 |
-| **本地路径访问** | ❌ | ❌ | ❌ | 无法直接交互 |
-
-### 交易和回测限制
-| 限制项 | V005 | V016 | V041 | 说明 |
-|--------|------|------|------|------|
-| **并发交易数** | 5个 | 5个 | 5个 | 默认限制，以券商配置为准 |
-| **并发回测数** | 5个 | 5个 | 5个 | 同时进行的回测 |
-| **账户隔离** | ❌ | ❌ | ❌ | 暂不支持子账户 |
-| **离线回测** | ❌ | ❌ | ❌ | 必须保持客户端打开 |
-| **委托数量** | 整数 | 整数 | 整数 | 必须为整数 |
-
-### 性能基准
-| 指标 | V005 | V016 | V041 | 说明 |
-|------|------|------|------|------|
-| **批量委托** | ~150笔/秒 | ~150笔/秒 | ~150笔/秒 | 300笔约2秒 |
-| **账户更新** | 6秒 | 6秒 | 6秒 | 理论更新频率 |
-| **研究环境资源** | 无限制 | 无限制 | 无限制 | 单个客户无上限 |
-
----
-
-> **说明**: 本文档基于实际API文档对比分析，具体差异以实际测试为准。
+[按 API 检索](../api-index.md) · [文档入口](../README.md)

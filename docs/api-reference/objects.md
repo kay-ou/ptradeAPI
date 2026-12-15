@@ -1,5 +1,7 @@
 # 对象与数据字典
 
+> 版本核对：[API 名称索引](../api-index.md) · [四版本对照](../versions/comparison.md)。以下为功能参考，版本差异以对应原文为准。
+
 本文档详细介绍了 Ptrade API 在策略运行过程中涉及的核心对象（如 `g`, `context`, `Portfolio`, `Position`, `Order`）及其属性，并提供了关键字段的数据字典。
 
 ---

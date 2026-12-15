@@ -46,14 +46,9 @@ Welcome to the complete Ptrade API reference documentation. This documentation c
 - **Trading Execution**: [Stock Trading](stock-trading.md) → [Futures Trading](futures.md) → [Options Trading](options.md)
 - **System Configuration**: [System Settings](settings.md) → [Basic Information](basic-info.md)
 
-## 📖 Version Notes
+## 📖 Version notes
 
-This API documentation is based on three main versions:
-- **Dongguan Securities version** (V041) - Most complete, includes latest features
-- **Guosheng Securities version** (V016) - Stable standard version
-- **Community-maintained version** (V005) - Community-enhanced version
-
-> 💡 **Tip**: There are interface differences between different versions, see [Version Differences Comparison](../version-differences.md)
+The archive contains Community V005, Guosheng V016, Dongguan V041, and Shanxi V03.000. Use the [version-aware API index](../api-index.md) and [four-version comparison](../versions/comparison.md) to verify signatures and return formats against the original documents.
 
 ## 🔗 Related Documentation
 

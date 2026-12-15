@@ -1,5 +1,7 @@
 # Basic Information API
 
+> Version check: [API index](../api-index.md) · [four-version comparison](../versions/comparison.md). Verify version-specific behavior against its original document.
+
 This document details API functions for obtaining platform basic information (such as trading days, market lists, convertible bond information, etc.).
 
 ---

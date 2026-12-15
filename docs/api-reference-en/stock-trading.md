@@ -1,5 +1,7 @@
 # Stock Trading API
 
+> Version check: [API index](../api-index.md) · [four-version comparison](../versions/comparison.md). Verify version-specific behavior against its original document.
+
 > 📖 **Navigation**: [API Documentation Home](README.md) | [Market Data](market-data.md) | [Technical Indicators](technical-indicators.md) | [Data Objects](objects.md)
 
 This documentation details various API functions for stock and other securities trading on the Ptrade platform, including basic order placement, advanced trading, order and position queries, etc.
@@ -105,8 +107,8 @@ These functions are the most basic ways to execute buy/sell operations.
 
 ### Position Query
 
--   **`get_position(security)`**: Get [Position object](objects.md#position) for a single security.
--   **`get_positions()`**: Get dictionary of [Position objects](objects.md#position) for all positions.
+-   **`get_position(security)`**: Get [Position object](objects.md#position---position-object) for a single security.
+-   **`get_positions()`**: Get dictionary of [Position objects](objects.md#position---position-object) for all positions.
 
 ### Order Query
 

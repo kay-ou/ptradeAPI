@@ -1,5 +1,7 @@
 # 行情数据API
 
+> 版本核对：[API 名称索引](../api-index.md) · [四版本对照](../versions/comparison.md)。以下为功能参考，版本差异以对应原文为准。
+
 > 📖 **导航**: [API文档主页](README.md) | [股票交易](stock-trading.md) | [技术指标](technical-indicators.md) | [股票信息](stock-info.md)
 
 本文档详细介绍了用于获取各类行情数据的API函数，包括历史K线、实时快照、以及L2级别的逐笔和分时数据。

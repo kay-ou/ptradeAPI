@@ -1,5 +1,7 @@
 # Strategy Engine Framework
 
+> Version check: [API index](../api-index.md) · [four-version comparison](../versions/comparison.md). Verify version-specific behavior against its original document.
+
 This document details the business process framework and core callback functions of the Ptrade strategy engine, helping you understand the strategy lifecycle and event-driven mechanism.
 
 ## Business Process Framework
@@ -28,7 +30,7 @@ Additionally, the platform supports more flexible event handlers:
     -   **Scheduled Functions**: `run_daily`, `run_interval`
     -   **Others**: `get_trading_day`, `get_all_trades_days`, `get_trade_days`, `convert_position_from_csv`, `get_user_name`, `is_trade`, `get_research_path`, `permission_test`, `get_margin_rate`, `create_dir`
 -   **Parameters**:
-    -   `context`: [Context Object](objects.md#Context), used to store and pass strategy context information.
+    -   `context`: [Context Object](objects.md#context---context-object), used to store and pass strategy context information.
 -   **Return**: `None`
 
 ### `before_trading_start(context, data)`
@@ -39,7 +41,7 @@ Additionally, the platform supports more flexible event handlers:
     -   **Trading**: Executed immediately at startup, then at 09:10 (default) each trading day.
 -   **Notes**: In trading mode, calling real-time market data interfaces before 09:10 may retrieve stale data.
 -   **Parameters**:
-    -   `context`: [Context Object](objects.md#Context).
+    -   `context`: [Context Object](objects.md#context---context-object).
     -   `data`: Reserved field, no data currently.
 -   **Return**: `None`
 
@@ -50,8 +52,8 @@ Additionally, the platform supports more flexible event handlers:
     -   **Daily**: Called once at 15:00 (backtest) or 14:50 (trading, configurable).
     -   **Minute**: Called once after each minute K-line ends (09:31-15:00).
 -   **Parameters**:
-    -   `context`: [Context Object](objects.md#Context).
-    -   `data`: A dictionary, key is security code, value is [SecurityUnitData Object](objects.md#SecurityUnitData) for that period.
+    -   `context`: [Context Object](objects.md#context---context-object).
+    -   `data`: A dictionary, key is security code, value is [SecurityUnitData Object](objects.md) for that period.
 -   **Return**: `None`
 
 ### `after_trading_end(context, data)`
@@ -63,7 +65,7 @@ Additionally, the platform supports more flexible event handlers:
     -   Save day's strategy state for next day preparation.
     -   Generate day's trading report.
 -   **Parameters**:
-    -   `context`: [Context Object](objects.md#Context).
+    -   `context`: [Context Object](objects.md#context---context-object).
     -   `data`: Reserved field, no data currently.
 -   **Return**: `None`
 

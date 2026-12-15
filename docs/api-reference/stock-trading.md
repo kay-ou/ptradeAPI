@@ -1,5 +1,7 @@
 # 股票交易API
 
+> 版本核对：[API 名称索引](../api-index.md) · [四版本对照](../versions/comparison.md)。以下为功能参考，版本差异以对应原文为准。
+
 > 📖 **导航**: [API文档主页](README.md) | [行情数据](market-data.md) | [技术指标](technical-indicators.md) | [数据对象](objects.md)
 
 本文档详细介绍了 Ptrade 平台中用于股票及其他证券交易的各类API函数，包括基础下单、高级交易、订单与持仓查询等。
@@ -105,8 +107,8 @@
 
 ### 查询持仓
 
--   **`get_position(security)`**: 获取单个标的的 [Position对象](objects.md#Position)。
--   **`get_positions()`**: 获取所有持仓的 [Position对象](objects.md#Position) 字典。
+-   **`get_position(security)`**: 获取单个标的的 [Position对象](objects.md#position---持仓对象)。
+-   **`get_positions()`**: 获取所有持仓的 [Position对象](objects.md#position---持仓对象) 字典。
 
 ### 查询订单
 

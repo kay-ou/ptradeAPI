@@ -1,0 +1,3564 @@
+{
+  "community": {
+    "label": "社区 V005",
+    "version": "PBOXQT1.0V202202.00.005",
+    "source": "docs/original/Ptrade社区.md",
+    "sha256": "58f74d8793b54519ce780e59356889b8def6c8914d8fdbc768c520a998a9d4ed",
+    "apis": {
+      "initialize": {
+        "signature": "initialize(context)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 694,
+        "anchor": "initialize必选",
+        "kind": "framework"
+      },
+      "before_trading_start": {
+        "signature": "before_trading_start(context, data)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 745,
+        "anchor": "before_trading_start可选",
+        "kind": "framework"
+      },
+      "handle_data": {
+        "signature": "handle_data(context, data)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 808,
+        "anchor": "handle_data必选",
+        "kind": "framework"
+      },
+      "after_trading_end": {
+        "signature": "after_trading_end(context, data)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 884,
+        "anchor": "after_trading_end可选",
+        "kind": "framework"
+      },
+      "tick_data": {
+        "signature": "tick_data(context, data)",
+        "mode": "该函数仅交易模块可用",
+        "line": 945,
+        "anchor": "tick_data可选",
+        "kind": "framework"
+      },
+      "on_order_response": {
+        "signature": "on_order_response(context, order_list)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 1144,
+        "anchor": "on_order_response---委托主推可选",
+        "kind": "framework"
+      },
+      "set_universe": {
+        "signature": "set_universe(security_list)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1324,
+        "anchor": "set_universe-设置股票池",
+        "kind": "api"
+      },
+      "set_benchmark": {
+        "signature": "set_benchmark(sids)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1363,
+        "anchor": "set_benchmark-设置基准",
+        "kind": "api"
+      },
+      "set_commission": {
+        "signature": "set_commission(commission_ratio=0.0003, min_commission=5.0, type=\"STOCK\")",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1406,
+        "anchor": "set_commission-设置佣金费率",
+        "kind": "api"
+      },
+      "set_fixed_slippage": {
+        "signature": "set_fixed_slippage(fixedslippage=0.0)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1453,
+        "anchor": "set_fixed_slippage-设置固定滑点",
+        "kind": "api"
+      },
+      "set_slippage": {
+        "signature": "set_slippage(slippage=0.1)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1492,
+        "anchor": "set_slippage-设置滑点",
+        "kind": "api"
+      },
+      "set_volume_ratio": {
+        "signature": "set_volume_ratio(volume_ratio=0.25)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1531,
+        "anchor": "set_volume_ratio-设置成交比例",
+        "kind": "api"
+      },
+      "set_limit_mode": {
+        "signature": "set_limit_mode(limit_mode='LIMIT')",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1570,
+        "anchor": "set_limit_mode-设置成交数量限制模式",
+        "kind": "api"
+      },
+      "set_yesterday_position": {
+        "signature": "set_yesterday_position(poslist)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1611,
+        "anchor": "set_yesterday_position--设置底仓",
+        "kind": "api"
+      },
+      "set_parameters": {
+        "signature": "set_parameters(**kwargs)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 1669,
+        "anchor": "set_parameters---设置策略配置参数",
+        "kind": "api"
+      },
+      "set_email_info": {
+        "signature": "set_email_info(email_address, smtp_code, email_subject)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 1756,
+        "anchor": "set_email_info-设置邮件信息",
+        "kind": "api"
+      },
+      "run_daily": {
+        "signature": "run_daily(context, func, time='9:31')",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1805,
+        "anchor": "run_daily-按日周期处理",
+        "kind": "api"
+      },
+      "run_interval": {
+        "signature": "run_interval(context, func, seconds=10)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 1856,
+        "anchor": "run_interval---按设定周期处理",
+        "kind": "api"
+      },
+      "get_trading_day": {
+        "signature": "get_trading_day(day)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1911,
+        "anchor": "get_trading_day---获取交易日期",
+        "kind": "api"
+      },
+      "get_all_trades_days": {
+        "signature": "get_all_trades_days(date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1957,
+        "anchor": "get_all_trades_days---获取全部交易日期",
+        "kind": "api"
+      },
+      "get_trade_days": {
+        "signature": "get_trade_days(start_date=None, end_date=None, count=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2003,
+        "anchor": "get_trade_days---获取指定范围交易日期",
+        "kind": "api"
+      },
+      "get_market_list": {
+        "signature": "get_market_list()",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2080,
+        "anchor": "get_market_list-获取市场列表",
+        "kind": "api"
+      },
+      "get_market_detail": {
+        "signature": "get_market_detail(finance_mic)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2135,
+        "anchor": "get_market_detail-获取市场详细信息",
+        "kind": "api"
+      },
+      "get_cb_list": {
+        "signature": "get_cb_list()",
+        "mode": "该函数仅在交易模块可用",
+        "line": 2190,
+        "anchor": "get_cb_list-获取可转债市场代码表",
+        "kind": "api"
+      },
+      "get_cb_info": {
+        "signature": "get_cb_info()",
+        "mode": "该函数仅在研究、交易模块可用",
+        "line": 2245,
+        "anchor": "get_cb_info---获取可转债基础信息",
+        "kind": "api"
+      },
+      "get_reits_list": {
+        "signature": "get_reits_list(date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2298,
+        "anchor": "get_reits_list---获取基础设施公募reits基金代码列表",
+        "kind": "api"
+      },
+      "get_history": {
+        "signature": "get_history(count, frequency='1d', field='close', security_list=None, fq=None, include=False, fill='nan', is_dict=False)",
+        "mode": "该函数仅在回测、交易、研究模块可用",
+        "line": 2348,
+        "anchor": "get_history---获取历史行情",
+        "kind": "api"
+      },
+      "get_price": {
+        "signature": "get_price(security, start_date=None, end_date=None, frequency='1d', fields=None, fq=None, count=None, is_dict=False)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2555,
+        "anchor": "get_price---获取历史数据",
+        "kind": "api"
+      },
+      "get_individual_entrust": {
+        "signature": "get_individual_entrust(stocks=None, data_count=50, start_pos=0, search_direction=1, is_dict=False)",
+        "mode": "该函数在交易模块可用",
+        "line": 2746,
+        "anchor": "get_individual_entrust---获取逐笔委托行情",
+        "kind": "api"
+      },
+      "get_individual_transaction": {
+        "signature": "get_individual_transaction(stocks=None, data_count=50, start_pos=0, search_direction=1, is_dict=False)",
+        "mode": "该函数在交易模块可用",
+        "line": 2850,
+        "anchor": "get_individual_transaction---获取逐笔成交行情",
+        "kind": "api"
+      },
+      "get_tick_direction": {
+        "signature": "get_tick_direction(symbols=None, query_date=0, start_pos=0, search_direction=1, data_count=50)",
+        "mode": "该函数在交易模块可用",
+        "line": 2986,
+        "anchor": "get_tick_direction-获取分时成交行情",
+        "kind": "api"
+      },
+      "get_sort_msg": {
+        "signature": "get_sort_msg(sort_type_grp=None, sort_field_name=None, sort_type=1, data_count=100)",
+        "mode": "该函数在交易模块可用",
+        "line": 3054,
+        "anchor": "get_sort_msg--获取板块行业的涨幅排名",
+        "kind": "api"
+      },
+      "get_etf_info": {
+        "signature": "get_etf_info(etf_code)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 3194,
+        "anchor": "get_etf_info---获取etf信息",
+        "kind": "api"
+      },
+      "get_etf_stock_info": {
+        "signature": "get_etf_stock_info(etf_code,security)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 3259,
+        "anchor": "get_etf_stock_info---获取etf成分券信息",
+        "kind": "api"
+      },
+      "get_gear_price": {
+        "signature": "get_gear_price(sids)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 3323,
+        "anchor": "get_gear_price--获取指定代码的档位行情价格",
+        "kind": "api"
+      },
+      "get_snapshot": {
+        "signature": "get_snapshot(security)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 3409,
+        "anchor": "get_snapshot---取行情快照",
+        "kind": "api"
+      },
+      "get_trend_data": {
+        "signature": "get_trend_data(date=None, stocks=None, market=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3523,
+        "anchor": "get_trend_data---获取集中竞价期间代码数据",
+        "kind": "api"
+      },
+      "get_stock_name": {
+        "signature": "get_stock_name(stocks)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3583,
+        "anchor": "get_stock_name---获取股票名称",
+        "kind": "api"
+      },
+      "get_stock_info": {
+        "signature": "get_stock_info(stocks, field=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3629,
+        "anchor": "get_stock_info---获取股票基础信息",
+        "kind": "api"
+      },
+      "get_stock_status": {
+        "signature": "get_stock_status(stocks, query_type='ST', query_date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3705,
+        "anchor": "get_stock_status--获取股票状态信息",
+        "kind": "api"
+      },
+      "get_stock_exrights": {
+        "signature": "get_stock_exrights(stock_code, date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3770,
+        "anchor": "get_stock_exrights---获取股票除权除息信息",
+        "kind": "api"
+      },
+      "get_stock_blocks": {
+        "signature": "get_stock_blocks(stock_code)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3905,
+        "anchor": "get_stock_blocks---获取股票所属板块信息",
+        "kind": "api"
+      },
+      "get_index_stocks": {
+        "signature": "get_index_stocks(index_code,date)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3953,
+        "anchor": "get_index_stocks--获取指数成分股",
+        "kind": "api"
+      },
+      "get_etf_stock_list": {
+        "signature": "get_etf_stock_list(etf_code)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 4010,
+        "anchor": "get_etf_stock_list---获取etf成分券列表",
+        "kind": "api"
+      },
+      "get_industry_stocks": {
+        "signature": "get_industry_stocks(industry_code)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 4056,
+        "anchor": "get_industry_stocks--获取行业成份股",
+        "kind": "api"
+      },
+      "get_fundamentals": {
+        "signature": "get_fundamentals(security, table, fields = None, date = None, start_year = None, end_year = None, report_types = None, date_type = None, merge_type = None)",
+        "mode": "该函数可在研究、回测、交易模块使用",
+        "line": 4104,
+        "anchor": "get_fundamentals-获取财务数据",
+        "kind": "api"
+      },
+      "get_Ashares": {
+        "signature": "get_Ashares(date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 4243,
+        "anchor": "get_ashares--获取指定日期a股代码列表",
+        "kind": "api"
+      },
+      "get_etf_list": {
+        "signature": "get_etf_list()",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 4293,
+        "anchor": "get_etf_list---获取etf代码",
+        "kind": "api"
+      },
+      "get_trades_file": {
+        "signature": "get_trades_file(save_path='')",
+        "mode": "该函数仅在回测模块可用",
+        "line": 4336,
+        "anchor": "get_trades_file--获取对账数据文件",
+        "kind": "api"
+      },
+      "convert_position_from_csv": {
+        "signature": "convert_position_from_csv(path)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 4405,
+        "anchor": "convert_position_from_csv--获取设置底仓的参数列表股票",
+        "kind": "api"
+      },
+      "get_user_name": {
+        "signature": "get_user_name()",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4473,
+        "anchor": "get_user_name--获取登录终端的资金账号",
+        "kind": "api"
+      },
+      "get_deliver": {
+        "signature": "get_deliver(start_date, end_date)",
+        "mode": "该函数仅在交易模块使用；仅支持before_trading_start和after_trading_end阶段调用",
+        "line": 4514,
+        "anchor": "get_deliver--获取历史交割单信息",
+        "kind": "api"
+      },
+      "get_fundjour": {
+        "signature": "get_fundjour(start_date, end_date)",
+        "mode": "该函数仅在交易模块使用；仅支持before_trading_start和after_trading_end阶段调用",
+        "line": 4567,
+        "anchor": "get_fundjour--获取历史资金流水信息",
+        "kind": "api"
+      },
+      "get_research_path": {
+        "signature": "get_research_path()",
+        "mode": "该函数可在回测、交易模块使用",
+        "line": 4620,
+        "anchor": "get_research_path--获取研究路径",
+        "kind": "api"
+      },
+      "get_trade_name": {
+        "signature": "get_trade_name()",
+        "mode": "该函数仅在交易模块使用",
+        "line": 4658,
+        "anchor": "get_trade_name--获取交易名称",
+        "kind": "api"
+      },
+      "get_lucky_info": {
+        "signature": "get_lucky_info(start_date, end_date)",
+        "mode": "该函数仅在交易模块使用，对接jz_ufx不支持该函数",
+        "line": 4695,
+        "anchor": "get_lucky_info---获取历史中签信息",
+        "kind": "api"
+      },
+      "order": {
+        "signature": "order(security, amount, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4754,
+        "anchor": "order-按数量买卖",
+        "kind": "api"
+      },
+      "order_target": {
+        "signature": "order_target(security, amount, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4812,
+        "anchor": "order_target---指定目标数量买卖",
+        "kind": "api"
+      },
+      "order_value": {
+        "signature": "order_value(security, value, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4869,
+        "anchor": "order_value---指定目标价值买卖",
+        "kind": "api"
+      },
+      "order_target_value": {
+        "signature": "order_target_value(security, value, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4919,
+        "anchor": "order_target_value---指定持仓市值买卖",
+        "kind": "api"
+      },
+      "order_market": {
+        "signature": "order_market(security, amount, market_type, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4977,
+        "anchor": "order_market---按市价进行委托",
+        "kind": "api"
+      },
+      "ipo_stocks_order": {
+        "signature": "ipo_stocks_order(market_type=None, black_stocks=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 5032,
+        "anchor": "ipo_stocks_order---新股一键申购",
+        "kind": "api"
+      },
+      "after_trading_order": {
+        "signature": "after_trading_order(security, amount, entrust_price)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 5103,
+        "anchor": "after_trading_order---盘后固定价委托股票",
+        "kind": "api"
+      },
+      "after_trading_cancel_order": {
+        "signature": "after_trading_cancel_order(order_param)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 5162,
+        "anchor": "after_trading_cancel_order---盘后固定价委托撤单股票",
+        "kind": "api"
+      },
+      "etf_basket_order": {
+        "signature": "etf_basket_order(etf_code ,amount, price_style=None, position=True, info=None)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 5222,
+        "anchor": "etf_basket_order---etf成分券篮子下单",
+        "kind": "api"
+      },
+      "etf_purchase_redemption": {
+        "signature": "etf_purchase_redemption(etf_code,amount,limit_price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 5274,
+        "anchor": "etf_purchase_redemption---etf基金申赎接口",
+        "kind": "api"
+      },
+      "get_positions": {
+        "signature": "get_positions(security)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5316,
+        "anchor": "get_positions---获取多支股票持仓信息",
+        "kind": "api"
+      },
+      "order_tick": {
+        "signature": "order_tick(sid, amount, priceGear='1', limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 5364,
+        "anchor": "order_tick---tick行情触发买卖",
+        "kind": "api"
+      },
+      "cancel_order": {
+        "signature": "cancel_order(order_param)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5418,
+        "anchor": "cancel_order---撤单",
+        "kind": "api"
+      },
+      "cancel_order_ex": {
+        "signature": "cancel_order_ex(order_param)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 5458,
+        "anchor": "cancel_order_ex---撤单",
+        "kind": "api"
+      },
+      "debt_to_stock_order": {
+        "signature": "debt_to_stock_order(security, amount)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 5507,
+        "anchor": "debt_to_stock_order---债转股委托",
+        "kind": "api"
+      },
+      "get_open_orders": {
+        "signature": "get_open_orders(security=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5555,
+        "anchor": "get_open_orders---获取未完成订单",
+        "kind": "api"
+      },
+      "get_order": {
+        "signature": "get_order(order_id)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5601,
+        "anchor": "get_order---获取指定订单",
+        "kind": "api"
+      },
+      "get_orders": {
+        "signature": "get_orders(security=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5642,
+        "anchor": "get_orders---获取全部订单",
+        "kind": "api"
+      },
+      "get_all_orders": {
+        "signature": "get_all_orders(security=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 5682,
+        "anchor": "get_all_orders---获取账户当日全部订单",
+        "kind": "api"
+      },
+      "get_trades": {
+        "signature": "get_trades()",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5739,
+        "anchor": "get_trades---获取当日成交订单",
+        "kind": "api"
+      },
+      "get_position": {
+        "signature": "get_position(security)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5790,
+        "anchor": "get_position---获取持仓信息",
+        "kind": "api"
+      },
+      "margin_trade": {
+        "signature": "margin_trade(security, amount, limit_price=None, market_type=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融回测、两融交易模块可用。",
+        "line": 5832,
+        "anchor": "margin_trade---担保品买卖",
+        "kind": "api"
+      },
+      "margincash_open": {
+        "signature": "margincash_open(security, amount, limit_price=None, market_type=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5887,
+        "anchor": "margincash_open---融资买入",
+        "kind": "api"
+      },
+      "margincash_close": {
+        "signature": "margincash_close(security, amount, limit_price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5940,
+        "anchor": "margincash_close---卖券还款",
+        "kind": "api"
+      },
+      "margincash_direct_refund": {
+        "signature": "margincash_direct_refund(value)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5983,
+        "anchor": "margincash_direct_refund---直接还款",
+        "kind": "api"
+      },
+      "marginsec_open": {
+        "signature": "marginsec_open(security, amount, limit_price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6023,
+        "anchor": "marginsec_open---融券卖出",
+        "kind": "api"
+      },
+      "marginsec_close": {
+        "signature": "marginsec_close(security, amount, limit_price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6066,
+        "anchor": "marginsec_close---买券还券",
+        "kind": "api"
+      },
+      "marginsec_direct_refund": {
+        "signature": "marginsec_direct_refund(security, amount)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6109,
+        "anchor": "marginsec_direct_refund---直接还券",
+        "kind": "api"
+      },
+      "get_margincash_stocks": {
+        "signature": "get_margincash_stocks()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6152,
+        "anchor": "get_margincash_stocks---获取融资标的列表",
+        "kind": "api"
+      },
+      "get_marginsec_stocks": {
+        "signature": "get_marginsec_stocks()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6191,
+        "anchor": "get_marginsec_stocks---获取融券标的列表",
+        "kind": "api"
+      },
+      "get_margin_contract": {
+        "signature": "get_margin_contract()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6230,
+        "anchor": "get_margin_contract---合约查询",
+        "kind": "api"
+      },
+      "get_margin_contractreal": {
+        "signature": "get_margin_contractreal()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6306,
+        "anchor": "get_margin_contractreal---实时合约流水查询",
+        "kind": "api"
+      },
+      "get_margin_assert": {
+        "signature": "get_margin_assert()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6370,
+        "anchor": "get_margin_assert---信用资产查询",
+        "kind": "api"
+      },
+      "get_assure_security_list": {
+        "signature": "get_assure_security_list()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6426,
+        "anchor": "get_assure_security_list---担保券查询",
+        "kind": "api"
+      },
+      "get_margincash_open_amount": {
+        "signature": "get_margincash_open_amount(security, price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6465,
+        "anchor": "get_margincash_open_amount---融资标的最大可买数量查询",
+        "kind": "api"
+      },
+      "get_margincash_close_amount": {
+        "signature": "get_margincash_close_amount(security, price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6508,
+        "anchor": "get_margincash_close_amount---卖券还款标的最大可卖数量查询",
+        "kind": "api"
+      },
+      "get_marginsec_open_amount": {
+        "signature": "get_marginsec_open_amount(security, price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6551,
+        "anchor": "get_marginsec_open_amount---融券标的最大可卖数量查询",
+        "kind": "api"
+      },
+      "get_marginsec_close_amount": {
+        "signature": "get_marginsec_close_amount(security, price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6594,
+        "anchor": "get_marginsec_close_amount---买券还券标的最大可买数量查询",
+        "kind": "api"
+      },
+      "get_margin_entrans_amount": {
+        "signature": "get_margin_entrans_amount(security)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6637,
+        "anchor": "get_margin_entrans_amount---现券还券数量查询",
+        "kind": "api"
+      },
+      "get_enslo_security_info": {
+        "signature": "get_enslo_security_info(cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 6678,
+        "anchor": "get_enslo_security_info---融券信息查询",
+        "kind": "api"
+      },
+      "get_crdt_fund": {
+        "signature": "get_crdt_fund(cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 6732,
+        "anchor": "get_crdt_fund---可融资金信息查询",
+        "kind": "api"
+      },
+      "buy_open": {
+        "signature": "buy_open(contract, amount, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6786,
+        "anchor": "buy_open---多开",
+        "kind": "api"
+      },
+      "sell_close": {
+        "signature": "sell_close(contract, amount, limit_price=None, close_today=False)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6833,
+        "anchor": "sell_close---多平",
+        "kind": "api"
+      },
+      "sell_open": {
+        "signature": "sell_open(contract, amount, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6883,
+        "anchor": "sell_open---空开",
+        "kind": "api"
+      },
+      "buy_close": {
+        "signature": "buy_close(contract, amount, limit_price=None, close_today=False)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6930,
+        "anchor": "buy_close---空平",
+        "kind": "api"
+      },
+      "get_margin_rate": {
+        "signature": "get_margin_rate(transaction_code)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 6982,
+        "anchor": "get_margin_rate--获取用户设置的保证金比例",
+        "kind": "api"
+      },
+      "get_instruments": {
+        "signature": "get_instruments(contract)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7025,
+        "anchor": "get_instruments--获取合约信息",
+        "kind": "api"
+      },
+      "set_future_commission": {
+        "signature": "set_future_commission(transaction_code, commission)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 7080,
+        "anchor": "set_future_commission---设置期货手续费",
+        "kind": "api"
+      },
+      "set_margin_rate": {
+        "signature": "set_margin_rate(transaction_code, margin_rate)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7125,
+        "anchor": "set_margin_rate---设置期货保证金比例",
+        "kind": "api"
+      },
+      "get_MACD": {
+        "signature": "get_MACD(close, short=12, long=26, m=9)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7167,
+        "anchor": "get_macd---异同移动平均线",
+        "kind": "api"
+      },
+      "get_KDJ": {
+        "signature": "get_KDJ(high, low, close, n=9, m1=3, m2=3)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7215,
+        "anchor": "get_kdj---随机指标",
+        "kind": "api"
+      },
+      "get_RSI": {
+        "signature": "get_RSI(close, n=6)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7269,
+        "anchor": "get_rsi---相对强弱指标",
+        "kind": "api"
+      },
+      "get_CCI": {
+        "signature": "get_CCI(close, n=14)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7307,
+        "anchor": "get_cci---顺势指标",
+        "kind": "api"
+      },
+      "log": {
+        "signature": "log(content)",
+        "mode": "该函数仅在回测、交易模块可用。",
+        "line": 7353,
+        "anchor": "log-日志记录",
+        "kind": "api"
+      },
+      "is_trade": {
+        "signature": "is_trade()",
+        "mode": "该函数仅在回测、交易模块可用。",
+        "line": 7399,
+        "anchor": "is_trade-业务代码场景判断",
+        "kind": "api"
+      },
+      "check_limit": {
+        "signature": "check_limit(security)",
+        "mode": "该函数仅在交易模块可用。",
+        "line": 7441,
+        "anchor": "check_limit---代码涨跌停状态判断",
+        "kind": "api"
+      },
+      "send_email": {
+        "signature": "send_email(send_email_info, get_email_info, smtp_code, info='', path='', subject='')",
+        "mode": "该函数仅在交易模块可用。",
+        "line": 7488,
+        "anchor": "send_email---发送邮箱信息",
+        "kind": "api"
+      },
+      "send_qywx": {
+        "signature": "send_qywx(corp_id, secret, agent_id, info='', path='', toparty='', touser= '', totag= '')",
+        "mode": "该函数仅在交易模块可用。",
+        "line": 7540,
+        "anchor": "send_qywx---发送企业微信信息",
+        "kind": "api"
+      },
+      "permission_test": {
+        "signature": "permission_test(account=None, end_date=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 7600,
+        "anchor": "permission_test-权限校验",
+        "kind": "api"
+      },
+      "create_dir": {
+        "signature": "create_dir(user_path=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 7649,
+        "anchor": "create_dir-创建文件目录路径",
+        "kind": "api"
+      },
+      "get_frequency": {
+        "signature": "get_frequency()",
+        "mode": "该函数在回测、交易模块可用",
+        "line": 7690,
+        "anchor": "get_frequency-获取当前业务代码的周期",
+        "kind": "api"
+      },
+      "get_business_type": {
+        "signature": "get_business_type()",
+        "mode": "该函数在回测、交易模块可用",
+        "line": 7727,
+        "anchor": "get_business_type---获取当前策略的业务类型",
+        "kind": "api"
+      },
+      "get_current_kline_count": {
+        "signature": "get_current_kline_count()",
+        "mode": "该函数在回测、交易、研究模块可用",
+        "line": 7783,
+        "anchor": "get_current_kline_count-获取股票业务当前时间的分钟bar数量",
+        "kind": "api"
+      },
+      "filter_stock_by_status": {
+        "signature": "filter_stock_by_status(stocks, filter_type=[\"ST\", \"HALT\", \"DELISTING\"], query_date=None)",
+        "mode": "该函数在回测、交易、研究模块可用",
+        "line": 7821,
+        "anchor": "filter_stock_by_status-过滤指定状态的股票代码",
+        "kind": "api"
+      },
+      "check_strategy": {
+        "signature": "check_strategy(strategy_content=None, strategy_path=None)",
+        "mode": "该函数在研究模块可用",
+        "line": 7873,
+        "anchor": "check_strategy-检查策略内容",
+        "kind": "api"
+      },
+      "fund_transfer": {
+        "signature": "fund_transfer(trans_direction, occur_balance, exchange_type=\"1\")",
+        "mode": "该函数仅在股票交易模块可用",
+        "line": 8027,
+        "anchor": "fund_transfer-资金调拨",
+        "kind": "api"
+      },
+      "market_fund_transfer": {
+        "signature": "market_fund_transfer(exchange_type, occur_balance)",
+        "mode": "该函数仅在股票交易模块可用",
+        "line": 8075,
+        "anchor": "market_fund_transfer-市场间资金调拨",
+        "kind": "api"
+      }
+    }
+  },
+  "guosheng": {
+    "label": "国盛 V016",
+    "version": "PBOXQT1.0V202202.01.016",
+    "source": "docs/original/Ptrade国盛.md",
+    "sha256": "27c9ad5b53e4cfa1f14271fba515d6c846013c57eefb282b4cf0513cc0e2895f",
+    "apis": {
+      "initialize": {
+        "signature": "initialize(context)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 479,
+        "anchor": "initialize必选",
+        "kind": "framework"
+      },
+      "before_trading_start": {
+        "signature": "before_trading_start(context, data)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 530,
+        "anchor": "before_trading_start可选",
+        "kind": "framework"
+      },
+      "handle_data": {
+        "signature": "handle_data(context, data)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 595,
+        "anchor": "handle_data必选",
+        "kind": "framework"
+      },
+      "after_trading_end": {
+        "signature": "after_trading_end(context, data)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 677,
+        "anchor": "after_trading_end可选",
+        "kind": "framework"
+      },
+      "tick_data": {
+        "signature": "tick_data(context, data)",
+        "mode": "该函数仅交易模块可用",
+        "line": 740,
+        "anchor": "tick_data可选",
+        "kind": "framework"
+      },
+      "on_order_response": {
+        "signature": "on_order_response(context, order_list)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 954,
+        "anchor": "on_order_response---委托主推可选",
+        "kind": "framework"
+      },
+      "set_universe": {
+        "signature": "set_universe(security_list)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1135,
+        "anchor": "set_universe-设置股票池",
+        "kind": "api"
+      },
+      "set_benchmark": {
+        "signature": "set_benchmark(sids)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1174,
+        "anchor": "set_benchmark-设置基准",
+        "kind": "api"
+      },
+      "set_commission": {
+        "signature": "set_commission(commission_ratio=0.0003, min_commission=5.0, type=\"STOCK\")",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1217,
+        "anchor": "set_commission-设置佣金费率",
+        "kind": "api"
+      },
+      "set_fixed_slippage": {
+        "signature": "set_fixed_slippage(fixedslippage=0.0)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1264,
+        "anchor": "set_fixed_slippage-设置固定滑点",
+        "kind": "api"
+      },
+      "set_slippage": {
+        "signature": "set_slippage(slippage=0.001)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1303,
+        "anchor": "set_slippage-设置滑点",
+        "kind": "api"
+      },
+      "set_volume_ratio": {
+        "signature": "set_volume_ratio(volume_ratio=0.25)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1342,
+        "anchor": "set_volume_ratio-设置成交比例",
+        "kind": "api"
+      },
+      "set_limit_mode": {
+        "signature": "set_limit_mode(limit_mode='LIMIT')",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1381,
+        "anchor": "set_limit_mode-设置成交数量限制模式",
+        "kind": "api"
+      },
+      "set_yesterday_position": {
+        "signature": "set_yesterday_position(poslist)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1422,
+        "anchor": "set_yesterday_position--设置底仓",
+        "kind": "api"
+      },
+      "set_parameters": {
+        "signature": "set_parameters(**kwargs)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1480,
+        "anchor": "set_parameters---设置策略配置参数",
+        "kind": "api"
+      },
+      "run_daily": {
+        "signature": "run_daily(context, func, time='9:31')",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1547,
+        "anchor": "run_daily-按日周期处理",
+        "kind": "api"
+      },
+      "run_interval": {
+        "signature": "run_interval(context, func, seconds=10)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 1598,
+        "anchor": "run_interval---按设定周期处理",
+        "kind": "api"
+      },
+      "get_trading_day": {
+        "signature": "get_trading_day(day)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1653,
+        "anchor": "get_trading_day---获取交易日期",
+        "kind": "api"
+      },
+      "get_all_trades_days": {
+        "signature": "get_all_trades_days(date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1699,
+        "anchor": "get_all_trades_days---获取全部交易日期",
+        "kind": "api"
+      },
+      "get_trade_days": {
+        "signature": "get_trade_days(start_date=None, end_date=None, count=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1745,
+        "anchor": "get_trade_days---获取指定范围交易日期",
+        "kind": "api"
+      },
+      "get_market_list": {
+        "signature": "get_market_list()",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1822,
+        "anchor": "get_market_list-获取市场列表",
+        "kind": "api"
+      },
+      "get_market_detail": {
+        "signature": "get_market_detail(finance_mic)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1877,
+        "anchor": "get_market_detail-获取市场详细信息",
+        "kind": "api"
+      },
+      "get_cb_list": {
+        "signature": "get_cb_list()",
+        "mode": "该函数仅在交易模块可用",
+        "line": 1932,
+        "anchor": "get_cb_list-获取可转债市场代码表",
+        "kind": "api"
+      },
+      "get_history": {
+        "signature": "get_history(count, frequency='1d', field='close', security_list=None, fq=None, include=False, fill='nan')",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1989,
+        "anchor": "get_history---获取历史行情",
+        "kind": "api"
+      },
+      "get_price": {
+        "signature": "get_price(security, start_date=None, end_date=None, frequency='1d', fields=None, fq=None, count=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2170,
+        "anchor": "get_price---获取历史数据",
+        "kind": "api"
+      },
+      "get_individual_entrust": {
+        "signature": "get_individual_entrust(stocks=None, data_count=50, start_pos=0, search_direction=1)",
+        "mode": "该函数在交易模块可用",
+        "line": 2323,
+        "anchor": "get_individual_entrust-获取逐笔委托行情",
+        "kind": "api"
+      },
+      "get_individual_transcation": {
+        "signature": "get_individual_transcation(stocks=None, data_count=50, start_pos=0, search_direction=1)",
+        "mode": "该函数在交易模块可用",
+        "line": 2392,
+        "anchor": "get_individual_transcation--获取逐笔成交行情",
+        "kind": "api"
+      },
+      "get_tick_direction": {
+        "signature": "get_tick_direction(symbols=None, query_date=0, start_pos=0, search_direction=1, data_count=50)",
+        "mode": "该函数在交易模块可用",
+        "line": 2465,
+        "anchor": "get_tick_direction-获取分时成交行情",
+        "kind": "api"
+      },
+      "get_sort_msg": {
+        "signature": "get_sort_msg(sort_type_grp=None, sort_field_name=None, sort_type=1, data_count=100)",
+        "mode": "该函数在交易模块可用",
+        "line": 2533,
+        "anchor": "get_sort_msg--获取板块行业的涨幅排名",
+        "kind": "api"
+      },
+      "get_etf_info": {
+        "signature": "get_etf_info(etf_code)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 2637,
+        "anchor": "get_etf_info---获取etf信息",
+        "kind": "api"
+      },
+      "get_etf_stock_info": {
+        "signature": "get_etf_stock_info(etf_code,security)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 2702,
+        "anchor": "get_etf_stock_info---获取etf成分券信息",
+        "kind": "api"
+      },
+      "get_gear_price": {
+        "signature": "get_gear_price(sids)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 2766,
+        "anchor": "get_gear_price--获取指定代码的档位行情价格",
+        "kind": "api"
+      },
+      "get_snapshot": {
+        "signature": "get_snapshot(security)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 2823,
+        "anchor": "get_snapshot---取行情快照",
+        "kind": "api"
+      },
+      "get_stock_name": {
+        "signature": "get_stock_name(stocks)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2936,
+        "anchor": "get_stock_name---获取股票名称",
+        "kind": "api"
+      },
+      "get_stock_info": {
+        "signature": "get_stock_info(stocks, field=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2982,
+        "anchor": "get_stock_info---获取股票基础信息",
+        "kind": "api"
+      },
+      "get_stock_status": {
+        "signature": "get_stock_status(stocks, query_type='ST', query_date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3034,
+        "anchor": "get_stock_status--获取股票状态信息",
+        "kind": "api"
+      },
+      "get_stock_exrights": {
+        "signature": "get_stock_exrights(stock_code, date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3099,
+        "anchor": "get_stock_exrights---获取股票除权除息信息",
+        "kind": "api"
+      },
+      "get_stock_blocks": {
+        "signature": "get_stock_blocks(stock_code)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3234,
+        "anchor": "get_stock_blocks---获取股票所属板块信息",
+        "kind": "api"
+      },
+      "get_index_stocks": {
+        "signature": "get_index_stocks(index_code,date)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3284,
+        "anchor": "get_index_stocks--获取指数成分股",
+        "kind": "api"
+      },
+      "get_etf_stock_list": {
+        "signature": "get_etf_stock_list(etf_code)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 3341,
+        "anchor": "get_etf_stock_list---获取etf成分券列表",
+        "kind": "api"
+      },
+      "get_industry_stocks": {
+        "signature": "get_industry_stocks(industry_code)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3387,
+        "anchor": "get_industry_stocks--获取行业成份股",
+        "kind": "api"
+      },
+      "get_fundamentals": {
+        "signature": "get_fundamentals(security, table, fields = None, date = None, start_year = None, end_year = None, report_types = None, date_type = None, merge_type = None)",
+        "mode": "该函数可在研究、回测、交易模块使用",
+        "line": 3435,
+        "anchor": "get_fundamentals-获取财务数据",
+        "kind": "api"
+      },
+      "get_Ashares": {
+        "signature": "get_Ashares(date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3574,
+        "anchor": "get_ashares--获取指定日期a股代码列表",
+        "kind": "api"
+      },
+      "get_etf_list": {
+        "signature": "get_etf_list()",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 3624,
+        "anchor": "get_etf_list---获取etf代码",
+        "kind": "api"
+      },
+      "get_trades_file": {
+        "signature": "get_trades_file(save_path='')",
+        "mode": "该函数仅在回测模块可用",
+        "line": 3667,
+        "anchor": "get_trades_file--获取对账数据文件",
+        "kind": "api"
+      },
+      "convert_position_from_csv": {
+        "signature": "convert_position_from_csv(path)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 3736,
+        "anchor": "convert_position_from_csv--获取设置底仓的参数列表股票",
+        "kind": "api"
+      },
+      "get_user_name": {
+        "signature": "get_user_name()",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 3804,
+        "anchor": "get_user_name--获取登录终端的资金账号",
+        "kind": "api"
+      },
+      "get_deliver": {
+        "signature": "get_deliver(start_date, end_date)",
+        "mode": "该函数仅在交易模块使用；仅支持before_trading_start和after_trading_end阶段调用",
+        "line": 3845,
+        "anchor": "get_deliver--获取历史交割单信息",
+        "kind": "api"
+      },
+      "get_fundjour": {
+        "signature": "get_fundjour(start_date, end_date)",
+        "mode": "该函数仅在交易模块使用；仅支持before_trading_start和after_trading_end阶段调用",
+        "line": 3898,
+        "anchor": "get_fundjour--获取历史资金流水信息",
+        "kind": "api"
+      },
+      "get_research_path": {
+        "signature": "get_research_path()",
+        "mode": "该函数可在回测、交易模块使用",
+        "line": 3951,
+        "anchor": "get_research_path--获取研究路径",
+        "kind": "api"
+      },
+      "get_trade_name": {
+        "signature": "get_trade_name()",
+        "mode": "该函数仅在交易模块使用",
+        "line": 3989,
+        "anchor": "get_trade_name--获取交易名称",
+        "kind": "api"
+      },
+      "order": {
+        "signature": "order(security, amount, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4032,
+        "anchor": "order-按数量买卖",
+        "kind": "api"
+      },
+      "order_target": {
+        "signature": "order_target(security, amount, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4090,
+        "anchor": "order_target---指定目标数量买卖",
+        "kind": "api"
+      },
+      "order_value": {
+        "signature": "order_value(security, value, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4147,
+        "anchor": "order_value---指定目标价值买卖",
+        "kind": "api"
+      },
+      "order_target_value": {
+        "signature": "order_target_value(security, value, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4197,
+        "anchor": "order_target_value---指定持仓市值买卖",
+        "kind": "api"
+      },
+      "order_market": {
+        "signature": "order_market(security, amount, market_type, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4255,
+        "anchor": "order_market---按市价进行委托",
+        "kind": "api"
+      },
+      "ipo_stocks_order": {
+        "signature": "ipo_stocks_order(market_type=None, black_stocks=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4331,
+        "anchor": "ipo_stocks_order---新股一键申购",
+        "kind": "api"
+      },
+      "after_trading_order": {
+        "signature": "after_trading_order(security, amount, entrust_price)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 4402,
+        "anchor": "after_trading_order---盘后固定价委托股票",
+        "kind": "api"
+      },
+      "after_trading_cancel_order": {
+        "signature": "after_trading_cancel_order(order_param)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 4461,
+        "anchor": "after_trading_cancel_order---盘后固定价委托撤单股票",
+        "kind": "api"
+      },
+      "etf_basket_order": {
+        "signature": "etf_basket_order(etf_code ,amount, price_style=None, position=True, info=None)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 4521,
+        "anchor": "etf_basket_order---etf成分券篮子下单",
+        "kind": "api"
+      },
+      "etf_purchase_redemption": {
+        "signature": "etf_purchase_redemption(etf_code,amount,limit_price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 4573,
+        "anchor": "etf_purchase_redemption---etf基金申赎接口",
+        "kind": "api"
+      },
+      "get_positions": {
+        "signature": "get_positions(security)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4615,
+        "anchor": "get_positions---获取多支股票持仓信息",
+        "kind": "api"
+      },
+      "order_tick": {
+        "signature": "order_tick(sid, amount, priceGear='1', limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4663,
+        "anchor": "order_tick---tick行情触发买卖",
+        "kind": "api"
+      },
+      "cancel_order": {
+        "signature": "cancel_order(order_param)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4717,
+        "anchor": "cancel_order---撤单",
+        "kind": "api"
+      },
+      "cancel_order_ex": {
+        "signature": "cancel_order_ex(order_param)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4757,
+        "anchor": "cancel_order_ex---撤单",
+        "kind": "api"
+      },
+      "debt_to_stock_order": {
+        "signature": "debt_to_stock_order(security, amount)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4806,
+        "anchor": "debt_to_stock_order---债转股委托",
+        "kind": "api"
+      },
+      "get_open_orders": {
+        "signature": "get_open_orders(security=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4854,
+        "anchor": "get_open_orders---获取未完成订单",
+        "kind": "api"
+      },
+      "get_order": {
+        "signature": "get_order(order_id)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4900,
+        "anchor": "get_order---获取指定订单",
+        "kind": "api"
+      },
+      "get_orders": {
+        "signature": "get_orders(security=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4941,
+        "anchor": "get_orders---获取全部订单",
+        "kind": "api"
+      },
+      "get_all_orders": {
+        "signature": "get_all_orders(security=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4981,
+        "anchor": "get_all_orders---获取账户当日全部订单",
+        "kind": "api"
+      },
+      "get_trades": {
+        "signature": "get_trades()",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5030,
+        "anchor": "get_trades---获取当日成交订单",
+        "kind": "api"
+      },
+      "get_position": {
+        "signature": "get_position(security)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5104,
+        "anchor": "get_position---获取持仓信息",
+        "kind": "api"
+      },
+      "margin_trade": {
+        "signature": "margin_trade(security, amount, limit_price=None, market_type=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融回测、两融交易模块可用。",
+        "line": 5146,
+        "anchor": "margin_trade---担保品买卖",
+        "kind": "api"
+      },
+      "margincash_open": {
+        "signature": "margincash_open(security, amount, limit_price=None, market_type=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5210,
+        "anchor": "margincash_open---融资买入",
+        "kind": "api"
+      },
+      "margincash_close": {
+        "signature": "margincash_close(security, amount, limit_price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5263,
+        "anchor": "margincash_close---卖券还款",
+        "kind": "api"
+      },
+      "margincash_direct_refund": {
+        "signature": "margincash_direct_refund(value)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5306,
+        "anchor": "margincash_direct_refund---直接还款",
+        "kind": "api"
+      },
+      "marginsec_open": {
+        "signature": "marginsec_open(security, amount, limit_price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5346,
+        "anchor": "marginsec_open---融券卖出",
+        "kind": "api"
+      },
+      "marginsec_close": {
+        "signature": "marginsec_close(security, amount, limit_price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5389,
+        "anchor": "marginsec_close---买券还券",
+        "kind": "api"
+      },
+      "marginsec_direct_refund": {
+        "signature": "marginsec_direct_refund(security, amount)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5432,
+        "anchor": "marginsec_direct_refund---直接还券",
+        "kind": "api"
+      },
+      "get_margincash_stocks": {
+        "signature": "get_margincash_stocks()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5475,
+        "anchor": "get_margincash_stocks---获取融资标的列表",
+        "kind": "api"
+      },
+      "get_marginsec_stocks": {
+        "signature": "get_marginsec_stocks()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5514,
+        "anchor": "get_marginsec_stocks---获取融券标的列表",
+        "kind": "api"
+      },
+      "get_margin_contract": {
+        "signature": "get_margin_contract()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5553,
+        "anchor": "get_margin_contract---合约查询",
+        "kind": "api"
+      },
+      "get_margin_contractreal": {
+        "signature": "get_margin_contractreal()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5629,
+        "anchor": "get_margin_contractreal---实时合约流水查询",
+        "kind": "api"
+      },
+      "get_margin_assert": {
+        "signature": "get_margin_assert()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5693,
+        "anchor": "get_margin_assert---信用资产查询",
+        "kind": "api"
+      },
+      "get_assure_security_list": {
+        "signature": "get_assure_security_list()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5749,
+        "anchor": "get_assure_security_list---担保券查询",
+        "kind": "api"
+      },
+      "get_margincash_open_amount": {
+        "signature": "get_margincash_open_amount(security, price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5788,
+        "anchor": "get_margincash_open_amount---融资标的最大可买数量查询",
+        "kind": "api"
+      },
+      "get_margincash_close_amount": {
+        "signature": "get_margincash_close_amount(security, price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5831,
+        "anchor": "get_margincash_close_amount---卖券还款标的最大可卖数量查询",
+        "kind": "api"
+      },
+      "get_marginsec_open_amount": {
+        "signature": "get_marginsec_open_amount(security, price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5874,
+        "anchor": "get_marginsec_open_amount---融券标的最大可卖数量查询",
+        "kind": "api"
+      },
+      "get_marginsec_close_amount": {
+        "signature": "get_marginsec_close_amount(security, price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5917,
+        "anchor": "get_marginsec_close_amount---买券还券标的最大可买数量查询",
+        "kind": "api"
+      },
+      "get_margin_entrans_amount": {
+        "signature": "get_margin_entrans_amount(security)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5960,
+        "anchor": "get_margin_entrans_amount---现券还券数量查询",
+        "kind": "api"
+      },
+      "buy_open": {
+        "signature": "buy_open(contract, amount, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6646,
+        "anchor": "buy_open---权利仓开仓",
+        "kind": "api",
+        "variants": [
+          {
+            "signature": "buy_open(contract, amount, limit_price=None)",
+            "mode": "该函数仅在回测、交易模块可用",
+            "line": 6005,
+            "anchor": "buy_open---多开",
+            "kind": "api"
+          }
+        ]
+      },
+      "sell_close": {
+        "signature": "sell_close(contract, amount, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6691,
+        "anchor": "sell_close---权利仓平仓",
+        "kind": "api",
+        "variants": [
+          {
+            "signature": "sell_close(contract, amount, limit_price=None, close_today=False)",
+            "mode": "该函数仅在回测、交易模块可用",
+            "line": 6052,
+            "anchor": "sell_close---多平",
+            "kind": "api"
+          }
+        ]
+      },
+      "sell_open": {
+        "signature": "sell_open(contract, amount, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6735,
+        "anchor": "sell_open---义务仓开仓",
+        "kind": "api",
+        "variants": [
+          {
+            "signature": "sell_open(contract, amount, limit_price=None)",
+            "mode": "该函数仅在回测、交易模块可用",
+            "line": 6102,
+            "anchor": "sell_open---空开",
+            "kind": "api"
+          }
+        ]
+      },
+      "buy_close": {
+        "signature": "buy_close(contract, amount, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6780,
+        "anchor": "buy_close---义务仓平仓",
+        "kind": "api",
+        "variants": [
+          {
+            "signature": "buy_close(contract, amount, limit_price=None, close_today=False)",
+            "mode": "该函数仅在回测、交易模块可用",
+            "line": 6149,
+            "anchor": "buy_close---空平",
+            "kind": "api"
+          }
+        ]
+      },
+      "get_margin_rate": {
+        "signature": "get_margin_rate(transaction_code)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 6201,
+        "anchor": "get_margin_rate--获取用户设置的保证金比例",
+        "kind": "api"
+      },
+      "get_instruments": {
+        "signature": "get_instruments(contract)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6244,
+        "anchor": "get_instruments--获取合约信息",
+        "kind": "api"
+      },
+      "set_future_commission": {
+        "signature": "set_future_commission(transaction_code, commission)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 6299,
+        "anchor": "set_future_commission---设置期货手续费",
+        "kind": "api"
+      },
+      "set_margin_rate": {
+        "signature": "set_margin_rate(transaction_code, margin_rate)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6344,
+        "anchor": "set_margin_rate---设置期货保证金比例",
+        "kind": "api"
+      },
+      "get_opt_objects": {
+        "signature": "get_opt_objects(date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 6386,
+        "anchor": "get_opt_objects---获取期权标的列表",
+        "kind": "api"
+      },
+      "get_opt_last_dates": {
+        "signature": "get_opt_last_dates(security, date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 6427,
+        "anchor": "get_opt_last_dates---获取期权标的到期日列表",
+        "kind": "api"
+      },
+      "get_opt_contracts": {
+        "signature": "get_opt_contracts(security, date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 6470,
+        "anchor": "get_opt_contracts---获取期权标的对应合约列表",
+        "kind": "api"
+      },
+      "get_contract_info": {
+        "signature": "get_contract_info(contract)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 6513,
+        "anchor": "get_contract_info---获取期权合约信息",
+        "kind": "api"
+      },
+      "get_covered_lock_amount": {
+        "signature": "get_covered_lock_amount(code)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6566,
+        "anchor": "get_covered_lock_amount---获取期权标的允许备兑锁定数量",
+        "kind": "api"
+      },
+      "get_covered_unlock_amount": {
+        "signature": "get_covered_unlock_amount(code)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6605,
+        "anchor": "get_covered_unlock_amount---获取期权标的允许备兑解锁数量",
+        "kind": "api"
+      },
+      "open_prepared": {
+        "signature": "open_prepared(contract, amount, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6824,
+        "anchor": "open_prepared---备兑开仓",
+        "kind": "api"
+      },
+      "close_prepared": {
+        "signature": "close_prepared(contract, amount, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6870,
+        "anchor": "close_prepared---备兑平仓",
+        "kind": "api"
+      },
+      "option_exercise": {
+        "signature": "option_exercise(contract, amount)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6916,
+        "anchor": "option_exercise---行权",
+        "kind": "api"
+      },
+      "option_covered_lock": {
+        "signature": "option_covered_lock(code, amount)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6958,
+        "anchor": "option_covered_lock---期权标的备兑锁定",
+        "kind": "api"
+      },
+      "option_covered_unlock": {
+        "signature": "option_covered_unlock(code, amount)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6998,
+        "anchor": "option_covered_unlock---期权标的备兑解锁",
+        "kind": "api"
+      },
+      "get_MACD": {
+        "signature": "get_MACD(close, short=12, long=26, m=9)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7042,
+        "anchor": "get_macd---异同移动平均线",
+        "kind": "api"
+      },
+      "get_KDJ": {
+        "signature": "get_KDJ(high, low, close, n=9, m1=3, m2=3)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7090,
+        "anchor": "get_kdj---随机指标",
+        "kind": "api"
+      },
+      "get_RSI": {
+        "signature": "get_RSI(close, n=6)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7144,
+        "anchor": "get_rsi---相对强弱指标",
+        "kind": "api"
+      },
+      "get_CCI": {
+        "signature": "get_CCI(close, n=14)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7182,
+        "anchor": "get_cci---顺势指标",
+        "kind": "api"
+      },
+      "log": {
+        "signature": "log(content)",
+        "mode": "该函数仅在回测、交易模块可用。",
+        "line": 7228,
+        "anchor": "log-日志记录",
+        "kind": "api"
+      },
+      "is_trade": {
+        "signature": "is_trade()",
+        "mode": "该函数仅在回测、交易模块可用。",
+        "line": 7274,
+        "anchor": "is_trade-业务代码场景判断",
+        "kind": "api"
+      },
+      "check_limit": {
+        "signature": "check_limit(security)",
+        "mode": "该函数仅在交易模块可用。",
+        "line": 7316,
+        "anchor": "check_limit---代码涨跌停状态判断",
+        "kind": "api"
+      },
+      "send_email": {
+        "signature": "send_email(send_email_info, get_email_info, smtp_code, info='', path='', subject='')",
+        "mode": "该函数仅在交易模块可用。",
+        "line": 7365,
+        "anchor": "send_email---发送邮箱信息",
+        "kind": "api"
+      },
+      "permission_test": {
+        "signature": "permission_test(account=None, end_date=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 7477,
+        "anchor": "permission_test-权限校验",
+        "kind": "api"
+      },
+      "create_dir": {
+        "signature": "create_dir(user_path=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 7526,
+        "anchor": "create_dir-创建文件目录路径",
+        "kind": "api"
+      }
+    }
+  },
+  "dongguan": {
+    "label": "东莞 V041",
+    "version": "PBOXQT1.0V202202.01.041",
+    "source": "docs/original/Ptrade东莞.md",
+    "sha256": "b9df66601c3e71ed06264bb6d2848467f14643f05d5f9ac785e64e94a164a5f5",
+    "apis": {
+      "initialize": {
+        "signature": "initialize(context)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 482,
+        "anchor": "initialize必选",
+        "kind": "framework"
+      },
+      "before_trading_start": {
+        "signature": "before_trading_start(context, data)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 533,
+        "anchor": "before_trading_start可选",
+        "kind": "framework"
+      },
+      "handle_data": {
+        "signature": "handle_data(context, data)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 599,
+        "anchor": "handle_data必选",
+        "kind": "framework"
+      },
+      "after_trading_end": {
+        "signature": "after_trading_end(context, data)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 682,
+        "anchor": "after_trading_end可选",
+        "kind": "framework"
+      },
+      "tick_data": {
+        "signature": "tick_data(context, data)",
+        "mode": "该函数仅交易模块可用",
+        "line": 746,
+        "anchor": "tick_data可选",
+        "kind": "framework"
+      },
+      "on_order_response": {
+        "signature": "on_order_response(context, order_list)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 961,
+        "anchor": "on_order_response---委托主推可选",
+        "kind": "framework"
+      },
+      "set_universe": {
+        "signature": "set_universe(security_list)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1145,
+        "anchor": "set_universe-设置股票池",
+        "kind": "api"
+      },
+      "set_benchmark": {
+        "signature": "set_benchmark(sids)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1184,
+        "anchor": "set_benchmark-设置基准",
+        "kind": "api"
+      },
+      "set_commission": {
+        "signature": "set_commission(commission_ratio=0.0003, min_commission=5.0, type=\"STOCK\")",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1227,
+        "anchor": "set_commission-设置佣金费率",
+        "kind": "api"
+      },
+      "set_fixed_slippage": {
+        "signature": "set_fixed_slippage(fixedslippage=0.0)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1274,
+        "anchor": "set_fixed_slippage-设置固定滑点",
+        "kind": "api"
+      },
+      "set_slippage": {
+        "signature": "set_slippage(slippage=0.001)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1313,
+        "anchor": "set_slippage-设置滑点",
+        "kind": "api"
+      },
+      "set_volume_ratio": {
+        "signature": "set_volume_ratio(volume_ratio=0.25)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1352,
+        "anchor": "set_volume_ratio-设置成交比例",
+        "kind": "api"
+      },
+      "set_limit_mode": {
+        "signature": "set_limit_mode(limit_mode='LIMIT')",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1391,
+        "anchor": "set_limit_mode-设置成交数量限制模式",
+        "kind": "api"
+      },
+      "set_yesterday_position": {
+        "signature": "set_yesterday_position(poslist)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1432,
+        "anchor": "set_yesterday_position--设置底仓",
+        "kind": "api"
+      },
+      "set_parameters": {
+        "signature": "set_parameters(**kwargs)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1490,
+        "anchor": "set_parameters---设置策略配置参数",
+        "kind": "api"
+      },
+      "run_daily": {
+        "signature": "run_daily(context, func, time='9:31')",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1557,
+        "anchor": "run_daily-按日周期处理",
+        "kind": "api"
+      },
+      "run_interval": {
+        "signature": "run_interval(context, func, seconds=10)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 1608,
+        "anchor": "run_interval---按设定周期处理",
+        "kind": "api"
+      },
+      "get_trading_day": {
+        "signature": "get_trading_day(day)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1663,
+        "anchor": "get_trading_day---获取交易日期",
+        "kind": "api"
+      },
+      "get_all_trades_days": {
+        "signature": "get_all_trades_days(date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1709,
+        "anchor": "get_all_trades_days---获取全部交易日期",
+        "kind": "api"
+      },
+      "get_trade_days": {
+        "signature": "get_trade_days(start_date=None, end_date=None, count=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1755,
+        "anchor": "get_trade_days---获取指定范围交易日期",
+        "kind": "api"
+      },
+      "get_market_list": {
+        "signature": "get_market_list()",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1832,
+        "anchor": "get_market_list-获取市场列表",
+        "kind": "api"
+      },
+      "get_market_detail": {
+        "signature": "get_market_detail(finance_mic)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1887,
+        "anchor": "get_market_detail-获取市场详细信息",
+        "kind": "api"
+      },
+      "get_cb_list": {
+        "signature": "get_cb_list()",
+        "mode": "该函数仅在交易模块可用",
+        "line": 1942,
+        "anchor": "get_cb_list-获取可转债市场代码表",
+        "kind": "api"
+      },
+      "get_history": {
+        "signature": "get_history(count, frequency='1d', field='close', security_list=None, fq=None, include=False, fill='nan', is_dict=False)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1999,
+        "anchor": "get_history---获取历史行情",
+        "kind": "api"
+      },
+      "get_price": {
+        "signature": "get_price(security, start_date=None, end_date=None, frequency='1d', fields=None, fq=None, count=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2182,
+        "anchor": "get_price---获取历史数据",
+        "kind": "api"
+      },
+      "get_individual_entrust": {
+        "signature": "get_individual_entrust(stocks=None, data_count=50, start_pos=0, search_direction=1)",
+        "mode": "该函数在交易模块可用",
+        "line": 2335,
+        "anchor": "get_individual_entrust-获取逐笔委托行情",
+        "kind": "api"
+      },
+      "get_individual_transaction": {
+        "signature": "get_individual_transaction(stocks=None, data_count=50, start_pos=0, search_direction=1)",
+        "mode": "该函数在交易模块可用",
+        "line": 2404,
+        "anchor": "get_individual_transaction--获取逐笔成交行情",
+        "kind": "api"
+      },
+      "get_tick_direction": {
+        "signature": "get_tick_direction(symbols=None, query_date=0, start_pos=0, search_direction=1, data_count=50)",
+        "mode": "该函数在交易模块可用",
+        "line": 2477,
+        "anchor": "get_tick_direction-获取分时成交行情",
+        "kind": "api"
+      },
+      "get_sort_msg": {
+        "signature": "get_sort_msg(sort_type_grp=None, sort_field_name=None, sort_type=1, data_count=100)",
+        "mode": "该函数在交易模块可用",
+        "line": 2545,
+        "anchor": "get_sort_msg--获取板块行业的涨幅排名",
+        "kind": "api"
+      },
+      "get_etf_info": {
+        "signature": "get_etf_info(etf_code)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 2649,
+        "anchor": "get_etf_info---获取etf信息",
+        "kind": "api"
+      },
+      "get_etf_stock_info": {
+        "signature": "get_etf_stock_info(etf_code,security)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 2714,
+        "anchor": "get_etf_stock_info---获取etf成分券信息",
+        "kind": "api"
+      },
+      "get_gear_price": {
+        "signature": "get_gear_price(sids)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 2778,
+        "anchor": "get_gear_price--获取指定代码的档位行情价格",
+        "kind": "api"
+      },
+      "get_snapshot": {
+        "signature": "get_snapshot(security)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 2835,
+        "anchor": "get_snapshot---取行情快照",
+        "kind": "api"
+      },
+      "get_cb_info": {
+        "signature": "get_cb_info()",
+        "mode": "该函数仅在研究、交易模块可用",
+        "line": 2946,
+        "anchor": "get_cb_info--获取可转债基础信息",
+        "kind": "api"
+      },
+      "get_stock_name": {
+        "signature": "get_stock_name(stocks)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3000,
+        "anchor": "get_stock_name---获取股票名称",
+        "kind": "api"
+      },
+      "get_stock_info": {
+        "signature": "get_stock_info(stocks, field=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3046,
+        "anchor": "get_stock_info---获取股票基础信息",
+        "kind": "api"
+      },
+      "get_stock_status": {
+        "signature": "get_stock_status(stocks, query_type='ST', query_date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3098,
+        "anchor": "get_stock_status--获取股票状态信息",
+        "kind": "api"
+      },
+      "get_stock_exrights": {
+        "signature": "get_stock_exrights(stock_code, date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3163,
+        "anchor": "get_stock_exrights---获取股票除权除息信息",
+        "kind": "api"
+      },
+      "get_stock_blocks": {
+        "signature": "get_stock_blocks(stock_code)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3298,
+        "anchor": "get_stock_blocks---获取股票所属板块信息",
+        "kind": "api"
+      },
+      "get_index_stocks": {
+        "signature": "get_index_stocks(index_code,date)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3348,
+        "anchor": "get_index_stocks--获取指数成分股",
+        "kind": "api"
+      },
+      "get_etf_stock_list": {
+        "signature": "get_etf_stock_list(etf_code)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 3405,
+        "anchor": "get_etf_stock_list---获取etf成分券列表",
+        "kind": "api"
+      },
+      "get_industry_stocks": {
+        "signature": "get_industry_stocks(industry_code)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3451,
+        "anchor": "get_industry_stocks--获取行业成份股",
+        "kind": "api"
+      },
+      "get_fundamentals": {
+        "signature": "get_fundamentals(security, table, fields=None, date=None, start_year=None, end_year=None, report_types=None, merge_type=None)",
+        "mode": "该函数可在研究、回测、交易模块使用",
+        "line": 3499,
+        "anchor": "get_fundamentals-获取财务数据",
+        "kind": "api"
+      },
+      "get_Ashares": {
+        "signature": "get_Ashares(date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3639,
+        "anchor": "get_ashares--获取指定日期a股代码列表",
+        "kind": "api"
+      },
+      "get_etf_list": {
+        "signature": "get_etf_list()",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 3689,
+        "anchor": "get_etf_list---获取etf代码",
+        "kind": "api"
+      },
+      "get_ipo_stocks": {
+        "signature": "get_ipo_stocks()",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 3730,
+        "anchor": "get_ipo_stocks---获取当日ipo申购标的",
+        "kind": "api"
+      },
+      "get_trades_file": {
+        "signature": "get_trades_file(save_path='')",
+        "mode": "该函数仅在回测模块可用",
+        "line": 3777,
+        "anchor": "get_trades_file--获取对账数据文件",
+        "kind": "api"
+      },
+      "convert_position_from_csv": {
+        "signature": "convert_position_from_csv(path)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 3846,
+        "anchor": "convert_position_from_csv--获取设置底仓的参数列表股票",
+        "kind": "api"
+      },
+      "get_user_name": {
+        "signature": "get_user_name()",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 3914,
+        "anchor": "get_user_name--获取登录终端的资金账号",
+        "kind": "api"
+      },
+      "get_deliver": {
+        "signature": "get_deliver(start_date, end_date)",
+        "mode": "该函数仅在交易模块使用；仅支持before_trading_start和after_trading_end阶段调用",
+        "line": 3955,
+        "anchor": "get_deliver--获取历史交割单信息",
+        "kind": "api"
+      },
+      "get_fundjour": {
+        "signature": "get_fundjour(start_date, end_date)",
+        "mode": "该函数仅在交易模块使用；仅支持before_trading_start和after_trading_end阶段调用",
+        "line": 4008,
+        "anchor": "get_fundjour--获取历史资金流水信息",
+        "kind": "api"
+      },
+      "get_research_path": {
+        "signature": "get_research_path()",
+        "mode": "该函数可在回测、交易模块使用",
+        "line": 4061,
+        "anchor": "get_research_path--获取研究路径",
+        "kind": "api"
+      },
+      "get_trade_name": {
+        "signature": "get_trade_name()",
+        "mode": "该函数仅在交易模块使用",
+        "line": 4099,
+        "anchor": "get_trade_name--获取交易名称",
+        "kind": "api"
+      },
+      "order": {
+        "signature": "order(security, amount, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4142,
+        "anchor": "order-按数量买卖",
+        "kind": "api"
+      },
+      "order_target": {
+        "signature": "order_target(security, amount, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4200,
+        "anchor": "order_target---指定目标数量买卖",
+        "kind": "api"
+      },
+      "order_value": {
+        "signature": "order_value(security, value, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4257,
+        "anchor": "order_value---指定目标价值买卖",
+        "kind": "api"
+      },
+      "order_target_value": {
+        "signature": "order_target_value(security, value, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4307,
+        "anchor": "order_target_value---指定持仓市值买卖",
+        "kind": "api"
+      },
+      "order_market": {
+        "signature": "order_market(security, amount, market_type, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4365,
+        "anchor": "order_market---按市价进行委托",
+        "kind": "api"
+      },
+      "ipo_stocks_order": {
+        "signature": "ipo_stocks_order(market_type=None, black_stocks=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4441,
+        "anchor": "ipo_stocks_order---新股一键申购",
+        "kind": "api"
+      },
+      "after_trading_order": {
+        "signature": "after_trading_order(security, amount, entrust_price)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 4512,
+        "anchor": "after_trading_order---盘后固定价委托股票",
+        "kind": "api"
+      },
+      "after_trading_cancel_order": {
+        "signature": "after_trading_cancel_order(order_param)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 4571,
+        "anchor": "after_trading_cancel_order---盘后固定价委托撤单股票",
+        "kind": "api"
+      },
+      "etf_basket_order": {
+        "signature": "etf_basket_order(etf_code ,amount, price_style=None, position=True, info=None)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 4631,
+        "anchor": "etf_basket_order---etf成分券篮子下单",
+        "kind": "api"
+      },
+      "etf_purchase_redemption": {
+        "signature": "etf_purchase_redemption(etf_code,amount,limit_price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用",
+        "line": 4683,
+        "anchor": "etf_purchase_redemption---etf基金申赎接口",
+        "kind": "api"
+      },
+      "get_positions": {
+        "signature": "get_positions(security)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4725,
+        "anchor": "get_positions---获取多支股票持仓信息",
+        "kind": "api"
+      },
+      "order_tick": {
+        "signature": "order_tick(sid, amount, priceGear='1', limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4773,
+        "anchor": "order_tick---tick行情触发买卖",
+        "kind": "api"
+      },
+      "cancel_order": {
+        "signature": "cancel_order(order_param)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4827,
+        "anchor": "cancel_order---撤单",
+        "kind": "api"
+      },
+      "cancel_order_ex": {
+        "signature": "cancel_order_ex(order_param)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4867,
+        "anchor": "cancel_order_ex---撤单",
+        "kind": "api"
+      },
+      "debt_to_stock_order": {
+        "signature": "debt_to_stock_order(security, amount)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4916,
+        "anchor": "debt_to_stock_order---债转股委托",
+        "kind": "api"
+      },
+      "get_open_orders": {
+        "signature": "get_open_orders(security=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4964,
+        "anchor": "get_open_orders---获取未完成订单",
+        "kind": "api"
+      },
+      "get_order": {
+        "signature": "get_order(order_id)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5010,
+        "anchor": "get_order---获取指定订单",
+        "kind": "api"
+      },
+      "get_orders": {
+        "signature": "get_orders(security=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5051,
+        "anchor": "get_orders---获取全部订单",
+        "kind": "api"
+      },
+      "get_all_orders": {
+        "signature": "get_all_orders(security=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 5091,
+        "anchor": "get_all_orders---获取账户当日全部订单",
+        "kind": "api"
+      },
+      "get_trades": {
+        "signature": "get_trades()",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5140,
+        "anchor": "get_trades---获取当日成交订单",
+        "kind": "api"
+      },
+      "get_position": {
+        "signature": "get_position(security)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5214,
+        "anchor": "get_position---获取持仓信息",
+        "kind": "api"
+      },
+      "margin_trade": {
+        "signature": "margin_trade(security, amount, limit_price=None, market_type=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融回测、两融交易模块可用。",
+        "line": 5256,
+        "anchor": "margin_trade---担保品买卖",
+        "kind": "api"
+      },
+      "margincash_open": {
+        "signature": "margincash_open(security, amount, limit_price=None, market_type=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5320,
+        "anchor": "margincash_open---融资买入",
+        "kind": "api"
+      },
+      "margincash_close": {
+        "signature": "margincash_close(security, amount, limit_price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5384,
+        "anchor": "margincash_close---卖券还款",
+        "kind": "api"
+      },
+      "margincash_direct_refund": {
+        "signature": "margincash_direct_refund(value)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5427,
+        "anchor": "margincash_direct_refund---直接还款",
+        "kind": "api"
+      },
+      "marginsec_open": {
+        "signature": "marginsec_open(security, amount, limit_price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5467,
+        "anchor": "marginsec_open---融券卖出",
+        "kind": "api"
+      },
+      "marginsec_close": {
+        "signature": "marginsec_close(security, amount, limit_price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5510,
+        "anchor": "marginsec_close---买券还券",
+        "kind": "api"
+      },
+      "marginsec_direct_refund": {
+        "signature": "marginsec_direct_refund(security, amount)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5553,
+        "anchor": "marginsec_direct_refund---直接还券",
+        "kind": "api"
+      },
+      "get_margincash_stocks": {
+        "signature": "get_margincash_stocks()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5596,
+        "anchor": "get_margincash_stocks---获取融资标的列表",
+        "kind": "api"
+      },
+      "get_marginsec_stocks": {
+        "signature": "get_marginsec_stocks()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5635,
+        "anchor": "get_marginsec_stocks---获取融券标的列表",
+        "kind": "api"
+      },
+      "get_margin_contract": {
+        "signature": "get_margin_contract()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5674,
+        "anchor": "get_margin_contract---合约查询",
+        "kind": "api"
+      },
+      "get_margin_contractreal": {
+        "signature": "get_margin_contractreal()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5750,
+        "anchor": "get_margin_contractreal---实时合约流水查询",
+        "kind": "api"
+      },
+      "get_margin_assert": {
+        "signature": "get_margin_assert()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5814,
+        "anchor": "get_margin_assert---信用资产查询",
+        "kind": "api"
+      },
+      "get_assure_security_list": {
+        "signature": "get_assure_security_list()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5870,
+        "anchor": "get_assure_security_list---担保券查询",
+        "kind": "api"
+      },
+      "get_margincash_open_amount": {
+        "signature": "get_margincash_open_amount(security, price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5909,
+        "anchor": "get_margincash_open_amount---融资标的最大可买数量查询",
+        "kind": "api"
+      },
+      "get_margincash_close_amount": {
+        "signature": "get_margincash_close_amount(security, price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5952,
+        "anchor": "get_margincash_close_amount---卖券还款标的最大可卖数量查询",
+        "kind": "api"
+      },
+      "get_marginsec_open_amount": {
+        "signature": "get_marginsec_open_amount(security, price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 5995,
+        "anchor": "get_marginsec_open_amount---融券标的最大可卖数量查询",
+        "kind": "api"
+      },
+      "get_marginsec_close_amount": {
+        "signature": "get_marginsec_close_amount(security, price=None)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6038,
+        "anchor": "get_marginsec_close_amount---买券还券标的最大可买数量查询",
+        "kind": "api"
+      },
+      "get_margin_entrans_amount": {
+        "signature": "get_margin_entrans_amount(security)",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6081,
+        "anchor": "get_margin_entrans_amount---现券还券数量查询",
+        "kind": "api"
+      },
+      "get_enslo_security_info": {
+        "signature": "get_enslo_security_info()",
+        "mode": "该函数仅支持Ptrade客户端可用，仅在两融交易模块可用。",
+        "line": 6122,
+        "anchor": "get_enslo_security_info---融券头寸信息查询",
+        "kind": "api"
+      },
+      "buy_open": {
+        "signature": "buy_open(contract, amount, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6800,
+        "anchor": "buy_open---权利仓开仓",
+        "kind": "api",
+        "variants": [
+          {
+            "signature": "buy_open(contract, amount, limit_price=None)",
+            "mode": "该函数仅在回测、交易模块可用",
+            "line": 6175,
+            "anchor": "buy_open---多开",
+            "kind": "api"
+          }
+        ]
+      },
+      "sell_close": {
+        "signature": "sell_close(contract, amount, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6845,
+        "anchor": "sell_close---权利仓平仓",
+        "kind": "api",
+        "variants": [
+          {
+            "signature": "sell_close(contract, amount, limit_price=None, close_today=False)",
+            "mode": "该函数仅在回测、交易模块可用",
+            "line": 6219,
+            "anchor": "sell_close---多平",
+            "kind": "api"
+          }
+        ]
+      },
+      "sell_open": {
+        "signature": "sell_open(contract, amount, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6889,
+        "anchor": "sell_open---义务仓开仓",
+        "kind": "api",
+        "variants": [
+          {
+            "signature": "sell_open(contract, amount, limit_price=None)",
+            "mode": "该函数仅在回测、交易模块可用",
+            "line": 6265,
+            "anchor": "sell_open---空开",
+            "kind": "api"
+          }
+        ]
+      },
+      "buy_close": {
+        "signature": "buy_close(contract, amount, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6934,
+        "anchor": "buy_close---义务仓平仓",
+        "kind": "api",
+        "variants": [
+          {
+            "signature": "buy_close(contract, amount, limit_price=None, close_today=False)",
+            "mode": "该函数仅在回测、交易模块可用",
+            "line": 6309,
+            "anchor": "buy_close---空平",
+            "kind": "api"
+          }
+        ]
+      },
+      "get_margin_rate": {
+        "signature": "get_margin_rate(transaction_code)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 6357,
+        "anchor": "get_margin_rate--获取用户设置的保证金比例",
+        "kind": "api"
+      },
+      "get_instruments": {
+        "signature": "get_instruments(contract)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6400,
+        "anchor": "get_instruments--获取合约信息",
+        "kind": "api"
+      },
+      "set_future_commission": {
+        "signature": "set_future_commission(transaction_code, commission)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 6455,
+        "anchor": "set_future_commission---设置期货手续费",
+        "kind": "api"
+      },
+      "set_margin_rate": {
+        "signature": "set_margin_rate(transaction_code, margin_rate)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6498,
+        "anchor": "set_margin_rate---设置期货保证金比例",
+        "kind": "api"
+      },
+      "get_opt_objects": {
+        "signature": "get_opt_objects(date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 6540,
+        "anchor": "get_opt_objects---获取期权标的列表",
+        "kind": "api"
+      },
+      "get_opt_last_dates": {
+        "signature": "get_opt_last_dates(security, date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 6581,
+        "anchor": "get_opt_last_dates---获取期权标的到期日列表",
+        "kind": "api"
+      },
+      "get_opt_contracts": {
+        "signature": "get_opt_contracts(security, date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 6624,
+        "anchor": "get_opt_contracts---获取期权标的对应合约列表",
+        "kind": "api"
+      },
+      "get_contract_info": {
+        "signature": "get_contract_info(contract)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 6667,
+        "anchor": "get_contract_info---获取期权合约信息",
+        "kind": "api"
+      },
+      "get_covered_lock_amount": {
+        "signature": "get_covered_lock_amount(code)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6720,
+        "anchor": "get_covered_lock_amount---获取期权标的允许备兑锁定数量",
+        "kind": "api"
+      },
+      "get_covered_unlock_amount": {
+        "signature": "get_covered_unlock_amount(code)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6759,
+        "anchor": "get_covered_unlock_amount---获取期权标的允许备兑解锁数量",
+        "kind": "api"
+      },
+      "open_prepared": {
+        "signature": "open_prepared(contract, amount, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 6978,
+        "anchor": "open_prepared---备兑开仓",
+        "kind": "api"
+      },
+      "close_prepared": {
+        "signature": "close_prepared(contract, amount, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 7024,
+        "anchor": "close_prepared---备兑平仓",
+        "kind": "api"
+      },
+      "option_exercise": {
+        "signature": "option_exercise(contract, amount)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 7070,
+        "anchor": "option_exercise---行权",
+        "kind": "api"
+      },
+      "option_covered_lock": {
+        "signature": "option_covered_lock(code, amount)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 7112,
+        "anchor": "option_covered_lock---期权标的备兑锁定",
+        "kind": "api"
+      },
+      "option_covered_unlock": {
+        "signature": "option_covered_unlock(code, amount)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 7152,
+        "anchor": "option_covered_unlock---期权标的备兑解锁",
+        "kind": "api"
+      },
+      "get_MACD": {
+        "signature": "get_MACD(close, short=12, long=26, m=9)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7196,
+        "anchor": "get_macd---异同移动平均线",
+        "kind": "api"
+      },
+      "get_KDJ": {
+        "signature": "get_KDJ(high, low, close, n=9, m1=3, m2=3)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7244,
+        "anchor": "get_kdj---随机指标",
+        "kind": "api"
+      },
+      "get_RSI": {
+        "signature": "get_RSI(close, n=6)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7298,
+        "anchor": "get_rsi---相对强弱指标",
+        "kind": "api"
+      },
+      "get_CCI": {
+        "signature": "get_CCI(close, n=14)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7336,
+        "anchor": "get_cci---顺势指标",
+        "kind": "api"
+      },
+      "log": {
+        "signature": "log(content)",
+        "mode": "该函数仅在回测、交易模块可用。",
+        "line": 7382,
+        "anchor": "log-日志记录",
+        "kind": "api"
+      },
+      "is_trade": {
+        "signature": "is_trade()",
+        "mode": "该函数仅在回测、交易模块可用。",
+        "line": 7428,
+        "anchor": "is_trade-业务代码场景判断",
+        "kind": "api"
+      },
+      "check_limit": {
+        "signature": "check_limit(security, query_date=None)",
+        "mode": "该函数在研究、回测、交易模块可用。",
+        "line": 7470,
+        "anchor": "check_limit---代码涨跌停状态判断",
+        "kind": "api"
+      },
+      "send_email": {
+        "signature": "send_email(send_email_info, get_email_info, smtp_code, info='', path='', subject='')",
+        "mode": "该函数仅在交易模块可用。",
+        "line": 7521,
+        "anchor": "send_email---发送邮箱信息",
+        "kind": "api"
+      },
+      "send_qywx": {
+        "signature": "send_qywx(corp_id, secret, agent_id, info='', path='', toparty='', touser= '', totag= '')",
+        "mode": "该函数仅在交易模块可用。",
+        "line": 7573,
+        "anchor": "send_qywx---发送企业微信信息",
+        "kind": "api"
+      },
+      "permission_test": {
+        "signature": "permission_test(account=None, end_date=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 7633,
+        "anchor": "permission_test-权限校验",
+        "kind": "api"
+      },
+      "create_dir": {
+        "signature": "create_dir(user_path=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 7682,
+        "anchor": "create_dir-创建文件目录路径",
+        "kind": "api"
+      }
+    }
+  },
+  "shanxi": {
+    "label": "山西 V03.000",
+    "version": "PBOXQT1.0V202202.03.000",
+    "source": "docs/original/Ptrade山西.md",
+    "sha256": "3c92c7b6202a36c5eeb51e37f2efede93aa49ac44da3ef63778d2bcc749cdfce",
+    "apis": {
+      "initialize": {
+        "signature": "initialize(context)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 371,
+        "anchor": "initialize必选",
+        "kind": "framework"
+      },
+      "before_trading_start": {
+        "signature": "before_trading_start(context, data)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 418,
+        "anchor": "before_trading_start可选",
+        "kind": "framework"
+      },
+      "handle_data": {
+        "signature": "handle_data(context, data)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 488,
+        "anchor": "handle_data必选",
+        "kind": "framework"
+      },
+      "after_trading_end": {
+        "signature": "after_trading_end(context, data)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 558,
+        "anchor": "after_trading_end可选",
+        "kind": "framework"
+      },
+      "tick_data": {
+        "signature": "tick_data(context, data)",
+        "mode": "该函数仅交易模块可用",
+        "line": 627,
+        "anchor": "tick_data可选",
+        "kind": "framework"
+      },
+      "on_order_response": {
+        "signature": "on_order_response(context, order_list)",
+        "mode": "该函数仅在交易模块可用，对接jz_ufx不支持该函数",
+        "line": 794,
+        "anchor": "on_order_response可选-委托主推",
+        "kind": "framework"
+      },
+      "on_trade_response": {
+        "signature": "on_trade_response(context, trade_list)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 878,
+        "anchor": "on_trade_response可选-成交主推",
+        "kind": "framework"
+      },
+      "set_universe": {
+        "signature": "set_universe(security_list)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 968,
+        "anchor": "set_universe-设置股票池",
+        "kind": "api"
+      },
+      "set_benchmark": {
+        "signature": "set_benchmark(sids)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1007,
+        "anchor": "set_benchmark-设置基准",
+        "kind": "api"
+      },
+      "set_commission": {
+        "signature": "set_commission(commission_ratio=0.0003, min_commission=5.0, type=\"STOCK\")",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1051,
+        "anchor": "set_commission-设置佣金费率",
+        "kind": "api"
+      },
+      "set_fixed_slippage": {
+        "signature": "set_fixed_slippage(fixedslippage=0.0)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1097,
+        "anchor": "set_fixed_slippage-设置固定滑点",
+        "kind": "api"
+      },
+      "set_slippage": {
+        "signature": "set_slippage(slippage=0.001)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1136,
+        "anchor": "set_slippage-设置滑点",
+        "kind": "api"
+      },
+      "set_volume_ratio": {
+        "signature": "set_volume_ratio(volume_ratio=0.25)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1175,
+        "anchor": "set_volume_ratio-设置成交比例",
+        "kind": "api"
+      },
+      "set_limit_mode": {
+        "signature": "set_limit_mode(limit_mode='LIMIT')",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1214,
+        "anchor": "set_limit_mode-设置成交数量限制模式",
+        "kind": "api"
+      },
+      "set_yesterday_position": {
+        "signature": "set_yesterday_position(poslist)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 1255,
+        "anchor": "set_yesterday_position---设置底仓",
+        "kind": "api"
+      },
+      "set_parameters": {
+        "signature": "set_parameters(**kwargs)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 1314,
+        "anchor": "set_parameters---设置策略配置参数",
+        "kind": "api"
+      },
+      "set_email_info": {
+        "signature": "set_email_info(email_address, smtp_code, email_subject)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 1403,
+        "anchor": "set_email_info-设置邮件信息",
+        "kind": "api"
+      },
+      "run_daily": {
+        "signature": "run_daily(context, func, time='9:31')",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 1452,
+        "anchor": "run_daily-按日周期处理",
+        "kind": "api"
+      },
+      "run_interval": {
+        "signature": "run_interval(context, func, seconds=10, interval_timer_ranges=\"\")",
+        "mode": "该函数仅在交易模块可用",
+        "line": 1501,
+        "anchor": "run_interval---按设定周期处理",
+        "kind": "api"
+      },
+      "get_trading_day": {
+        "signature": "get_trading_day(day)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1564,
+        "anchor": "get_trading_day---获取交易日期",
+        "kind": "api"
+      },
+      "get_all_trades_days": {
+        "signature": "get_all_trades_days(date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1608,
+        "anchor": "get_all_trades_days---获取全部交易日期",
+        "kind": "api"
+      },
+      "get_trade_days": {
+        "signature": "get_trade_days(start_date=None, end_date=None, count=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1653,
+        "anchor": "get_trade_days---获取指定范围交易日期",
+        "kind": "api"
+      },
+      "get_trading_day_by_date": {
+        "signature": "get_trading_day_by_date(query_date, day=0)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1701,
+        "anchor": "get_trading_day_by_date---按日期获取指定交易日",
+        "kind": "api"
+      },
+      "get_market_list": {
+        "signature": "get_market_list()",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1746,
+        "anchor": "get_market_list-获取市场列表",
+        "kind": "api"
+      },
+      "get_market_detail": {
+        "signature": "get_market_detail(finance_mic)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 1791,
+        "anchor": "get_market_detail-获取市场详细信息",
+        "kind": "api"
+      },
+      "get_history": {
+        "signature": "get_history(count, frequency='1d', field='close', security_list=None, fq=None, include=False, fill='nan', is_dict=False)",
+        "mode": "该函数仅在回测、交易、研究模块可用",
+        "line": 1849,
+        "anchor": "get_history---获取历史行情",
+        "kind": "api"
+      },
+      "get_price": {
+        "signature": "get_price(security, start_date=None, end_date=None, frequency='1d', fields=None, fq=None, count=None, is_dict=False)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2049,
+        "anchor": "get_price---获取历史数据",
+        "kind": "api"
+      },
+      "get_individual_entrust": {
+        "signature": "get_individual_entrust(stocks=None, data_count=50, start_pos=0, search_direction=1, is_dict=False)",
+        "mode": "该函数在交易模块可用",
+        "line": 2250,
+        "anchor": "get_individual_entrust--获取逐笔委托行情",
+        "kind": "api"
+      },
+      "get_individual_transaction": {
+        "signature": "get_individual_transaction(stocks=None, data_count=50, start_pos=0, search_direction=1, is_dict=False)",
+        "mode": "该函数在交易模块可用",
+        "line": 2351,
+        "anchor": "get_individual_transaction---获取逐笔成交行情",
+        "kind": "api"
+      },
+      "get_tick_direction": {
+        "signature": "get_tick_direction(symbols=None, query_date=0, start_pos=0, search_direction=1, data_count=50, is_dict=False)",
+        "mode": "该函数在交易模块可用",
+        "line": 2458,
+        "anchor": "get_tick_direction--获取分时成交行情",
+        "kind": "api"
+      },
+      "get_sort_msg": {
+        "signature": "get_sort_msg(sort_type_grp=None, sort_field_name=None, sort_type=1, data_count=100)",
+        "mode": "该函数在交易模块可用",
+        "line": 2539,
+        "anchor": "get_sort_msg---获取板块行业的快照信息",
+        "kind": "api"
+      },
+      "get_gear_price": {
+        "signature": "get_gear_price(sids)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 2647,
+        "anchor": "get_gear_price---获取指定代码的档位行情价格",
+        "kind": "api"
+      },
+      "get_snapshot": {
+        "signature": "get_snapshot(security)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 2703,
+        "anchor": "get_snapshot---取行情快照",
+        "kind": "api"
+      },
+      "get_trend_data": {
+        "signature": "get_trend_data(date=None, stocks=None, market=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2795,
+        "anchor": "get_trend_data---获取集中竞价期间代码数据",
+        "kind": "api"
+      },
+      "get_stock_name": {
+        "signature": "get_stock_name(stocks)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2855,
+        "anchor": "get_stock_name---获取证券名称",
+        "kind": "api"
+      },
+      "get_stock_info": {
+        "signature": "get_stock_info(stocks, field=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2901,
+        "anchor": "get_stock_info---获取证券基础信息",
+        "kind": "api"
+      },
+      "get_stock_status": {
+        "signature": "get_stock_status(stocks, query_type='ST', query_date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 2953,
+        "anchor": "get_stock_status---获取证券状态信息",
+        "kind": "api"
+      },
+      "get_underlying_code": {
+        "signature": "get_underlying_code(symbols)",
+        "mode": "该函数在交易模块可用",
+        "line": 3019,
+        "anchor": "get_underlying_code---获取证券的关联代码",
+        "kind": "api"
+      },
+      "get_stock_exrights": {
+        "signature": "get_stock_exrights(stock_code, date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3066,
+        "anchor": "get_stock_exrights---获取证券除权除息信息",
+        "kind": "api"
+      },
+      "get_stock_blocks": {
+        "signature": "get_stock_blocks(stock_code)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3144,
+        "anchor": "get_stock_blocks---获取证券所属板块信息",
+        "kind": "api"
+      },
+      "get_index_stocks": {
+        "signature": "get_index_stocks(index_code,date)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3194,
+        "anchor": "get_index_stocks--获取指数成分股",
+        "kind": "api"
+      },
+      "get_industry_stocks": {
+        "signature": "get_industry_stocks(industry_code)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3249,
+        "anchor": "get_industry_stocks--获取行业成份股",
+        "kind": "api"
+      },
+      "get_fundamentals": {
+        "signature": "get_fundamentals(security, table, fields =None, date =None, start_year =None, end_year =None, report_types =None, merge_type =None, is_dataframe =False)",
+        "mode": "该函数可在研究、回测、交易模块使用",
+        "line": 3298,
+        "anchor": "get_fundamentals-获取财务数据",
+        "kind": "api"
+      },
+      "get_Ashares": {
+        "signature": "get_Ashares(date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3446,
+        "anchor": "get_ashares---获取指定日期a股代码列表",
+        "kind": "api"
+      },
+      "get_etf_list": {
+        "signature": "get_etf_list()",
+        "mode": "该函数仅支持PTrade客户端可用、仅在股票交易模块可用，对接jz_ufx、ATP、云订柜台不支持该函数",
+        "line": 3494,
+        "anchor": "get_etf_list---获取etf代码",
+        "kind": "api"
+      },
+      "get_etf_info": {
+        "signature": "get_etf_info(etf_code)",
+        "mode": "该函数仅支持PTrade客户端可用、仅在股票交易模块可用，对接jz_ufx、ATP、云订柜台不支持该函数",
+        "line": 3535,
+        "anchor": "get_etf_info---获取etf信息",
+        "kind": "api"
+      },
+      "get_etf_stock_list": {
+        "signature": "get_etf_stock_list(etf_code)",
+        "mode": "该函数仅支持PTrade客户端可用、仅在股票交易模块可用，对接jz_ufx、ATP、云订柜台不支持该函数",
+        "line": 3600,
+        "anchor": "get_etf_stock_list---获取etf成分券列表",
+        "kind": "api"
+      },
+      "get_etf_stock_info": {
+        "signature": "get_etf_stock_info(etf_code,security)",
+        "mode": "该函数仅支持PTrade客户端可用、仅在股票交易模块可用，对接jz_ufx、ATP、云订柜台不支持该函数",
+        "line": 3646,
+        "anchor": "get_etf_stock_info---获取etf成分券信息",
+        "kind": "api"
+      },
+      "get_ipo_stocks": {
+        "signature": "get_ipo_stocks()",
+        "mode": "该函数仅支持Ptrade客户端可用、仅在股票交易模块可用，对接jz_ufx不支持该函数",
+        "line": 3703,
+        "anchor": "get_ipo_stocks---获取当日ipo申购标的",
+        "kind": "api"
+      },
+      "get_cb_list": {
+        "signature": "get_cb_list()",
+        "mode": "该函数仅在交易模块可用",
+        "line": 3748,
+        "anchor": "get_cb_list-获取可转债市场代码表",
+        "kind": "api"
+      },
+      "get_cb_info": {
+        "signature": "get_cb_info()",
+        "mode": "该函数仅在研究、交易模块可用",
+        "line": 3803,
+        "anchor": "get_cb_info---获取可转债基础信息",
+        "kind": "api"
+      },
+      "get_reits_list": {
+        "signature": "get_reits_list(date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 3856,
+        "anchor": "get_reits_list---获取基础设施公募reits基金代码列表",
+        "kind": "api"
+      },
+      "get_position": {
+        "signature": "get_position(security)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 3906,
+        "anchor": "get_position---获取单只标的持仓信息",
+        "kind": "api"
+      },
+      "get_positions": {
+        "signature": "get_positions(security)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 3956,
+        "anchor": "get_positions---获取多只标的持仓信息",
+        "kind": "api"
+      },
+      "get_all_positions": {
+        "signature": "get_all_positions()",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4009,
+        "anchor": "get_all_positions---获取全部持仓信息",
+        "kind": "api"
+      },
+      "get_trades_file": {
+        "signature": "get_trades_file(save_path='')",
+        "mode": "该函数仅在回测模块可用",
+        "line": 4156,
+        "anchor": "get_trades_file---获取对账数据文件",
+        "kind": "api"
+      },
+      "convert_position_from_csv": {
+        "signature": "convert_position_from_csv(path)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 4223,
+        "anchor": "convert_position_from_csv---获取设置底仓的参数列表股票",
+        "kind": "api"
+      },
+      "get_user_name": {
+        "signature": "get_user_name(login_account=True)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4289,
+        "anchor": "get_user_name---获取登录终端的资金账号",
+        "kind": "api"
+      },
+      "get_deliver": {
+        "signature": "get_deliver(start_date, end_date)",
+        "mode": "该函数仅在交易模块使用；仅支持before_trading_start和after_trading_end阶段调用，对接ATP柜台不支持该函数",
+        "line": 4335,
+        "anchor": "get_deliver---获取历史交割单信息",
+        "kind": "api"
+      },
+      "get_fundjour": {
+        "signature": "get_fundjour(start_date, end_date)",
+        "mode": "该函数仅在交易模块使用；仅支持before_trading_start和after_trading_end阶段调用，对接jz_ufx、ATP、云订柜台不支持该函数",
+        "line": 4385,
+        "anchor": "get_fundjour---获取历史资金流水信息",
+        "kind": "api"
+      },
+      "get_research_path": {
+        "signature": "get_research_path()",
+        "mode": "该函数可在回测、交易模块使用",
+        "line": 4435,
+        "anchor": "get_research_path---获取研究路径",
+        "kind": "api"
+      },
+      "get_trade_name": {
+        "signature": "get_trade_name()",
+        "mode": "该函数仅在交易模块使用",
+        "line": 4473,
+        "anchor": "get_trade_name---获取交易名称",
+        "kind": "api"
+      },
+      "get_lucky_info": {
+        "signature": "get_lucky_info(start_date, end_date)",
+        "mode": "该函数仅在交易模块使用，对接jz_ufx不支持该函数",
+        "line": 4510,
+        "anchor": "get_lucky_info---获取历史中签信息",
+        "kind": "api"
+      },
+      "order": {
+        "signature": "order(security, amount, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4569,
+        "anchor": "order-按数量买卖",
+        "kind": "api"
+      },
+      "order_target": {
+        "signature": "order_target(security, amount, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4623,
+        "anchor": "order_target---指定目标数量买卖",
+        "kind": "api"
+      },
+      "order_value": {
+        "signature": "order_value(security, value, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4675,
+        "anchor": "order_value---指定目标价值买卖",
+        "kind": "api"
+      },
+      "order_target_value": {
+        "signature": "order_target_value(security, value, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 4723,
+        "anchor": "order_target_value---指定持仓市值买卖",
+        "kind": "api"
+      },
+      "order_market": {
+        "signature": "order_market(security, amount, market_type, limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 4777,
+        "anchor": "order_market---按市价进行委托",
+        "kind": "api"
+      },
+      "ipo_stocks_order": {
+        "signature": "ipo_stocks_order(submarket_type=None, black_stocks=None)",
+        "mode": "该函数仅在交易模块可用，对接jz_ufx不支持该函数",
+        "line": 4846,
+        "anchor": "ipo_stocks_order---新股一键申购",
+        "kind": "api"
+      },
+      "after_trading_order": {
+        "signature": "after_trading_order(security, amount, entrust_price)",
+        "mode": "该函数仅支持PTrade客户端可用、仅在股票交易模块可用，对接ATP柜台不支持该函数",
+        "line": 4916,
+        "anchor": "after_trading_order---盘后固定价委托股票",
+        "kind": "api"
+      },
+      "after_trading_cancel_order": {
+        "signature": "after_trading_cancel_order(order_param)",
+        "mode": "该函数仅支持PTrade客户端可用、仅在股票交易模块可用，对接ATP柜台不支持该函数",
+        "line": 4973,
+        "anchor": "after_trading_cancel_order---盘后固定价委托撤单股票",
+        "kind": "api"
+      },
+      "etf_basket_order": {
+        "signature": "etf_basket_order(etf_code ,amount, price_style=None, position=True, info=None)",
+        "mode": "该函数仅支持PTrade客户端可用、仅在股票交易模块可用，对接jz_ufx、ATP、云订柜台不支持该函数",
+        "line": 5033,
+        "anchor": "etf_basket_order---etf成分券篮子下单",
+        "kind": "api"
+      },
+      "etf_purchase_redemption": {
+        "signature": "etf_purchase_redemption(etf_code,amount,limit_price=None)",
+        "mode": "该函数仅支持PTrade客户端可用、仅在股票交易模块可用，对接jz_ufx、ATP、云订柜台不支持该函数",
+        "line": 5090,
+        "anchor": "etf_purchase_redemption---etf基金申赎接口",
+        "kind": "api"
+      },
+      "order_tick": {
+        "signature": "order_tick(sid, amount, priceGear='1', limit_price=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 5134,
+        "anchor": "order_tick---tick行情触发买卖",
+        "kind": "api"
+      },
+      "cancel_order": {
+        "signature": "cancel_order(order_param)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5189,
+        "anchor": "cancel_order---撤单",
+        "kind": "api"
+      },
+      "cancel_order_ex": {
+        "signature": "cancel_order_ex(order_param)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 5229,
+        "anchor": "cancel_order_ex---撤单",
+        "kind": "api"
+      },
+      "debt_to_stock_order": {
+        "signature": "debt_to_stock_order(security, amount)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 5277,
+        "anchor": "debt_to_stock_order---债转股委托",
+        "kind": "api"
+      },
+      "get_open_orders": {
+        "signature": "get_open_orders(security=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5325,
+        "anchor": "get_open_orders---获取未完成订单",
+        "kind": "api"
+      },
+      "get_order": {
+        "signature": "get_order(order_id)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5383,
+        "anchor": "get_order---获取指定订单",
+        "kind": "api"
+      },
+      "get_orders": {
+        "signature": "get_orders(security=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5429,
+        "anchor": "get_orders---获取全部订单",
+        "kind": "api"
+      },
+      "get_all_orders": {
+        "signature": "get_all_orders(security=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 5474,
+        "anchor": "get_all_orders---获取账户当日全部订单",
+        "kind": "api"
+      },
+      "get_trades": {
+        "signature": "get_trades()",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 5534,
+        "anchor": "get_trades---获取当日成交订单",
+        "kind": "api"
+      },
+      "margin_trade": {
+        "signature": "margin_trade(security, amount, limit_price=None, market_type=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融回测、两融交易模块可用。",
+        "line": 5612,
+        "anchor": "margin_trade---担保品买卖",
+        "kind": "api"
+      },
+      "margincash_open": {
+        "signature": "margincash_open(security, amount, limit_price=None, market_type=None, cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 5669,
+        "anchor": "margincash_open---融资买入",
+        "kind": "api"
+      },
+      "margincash_close": {
+        "signature": "margincash_close(security, amount, limit_price=None, market_type=None, cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 5728,
+        "anchor": "margincash_close---卖券还款",
+        "kind": "api"
+      },
+      "margincash_direct_refund": {
+        "signature": "margincash_direct_refund(value, cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 5787,
+        "anchor": "margincash_direct_refund---直接还款",
+        "kind": "api"
+      },
+      "marginsec_open": {
+        "signature": "marginsec_open(security, amount, limit_price=None, cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 5829,
+        "anchor": "marginsec_open---融券卖出",
+        "kind": "api"
+      },
+      "marginsec_close": {
+        "signature": "marginsec_close(security, amount, limit_price=None, market_type=None, cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 5874,
+        "anchor": "marginsec_close---买券还券",
+        "kind": "api"
+      },
+      "marginsec_direct_refund": {
+        "signature": "marginsec_direct_refund(security, amount, cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 5933,
+        "anchor": "marginsec_direct_refund---直接还券",
+        "kind": "api"
+      },
+      "get_margincash_stocks": {
+        "signature": "get_margincash_stocks()",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用，对接顶点HTS柜台暂不支持该函数。",
+        "line": 5978,
+        "anchor": "get_margincash_stocks---获取融资标的列表",
+        "kind": "api"
+      },
+      "get_marginsec_stocks": {
+        "signature": "get_marginsec_stocks()",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用，对接顶点HTS柜台暂不支持该函数。",
+        "line": 6021,
+        "anchor": "get_marginsec_stocks---获取融券标的列表",
+        "kind": "api"
+      },
+      "get_margin_contract": {
+        "signature": "get_margin_contract(compact_source=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 6064,
+        "anchor": "get_margin_contract---合约查询",
+        "kind": "api"
+      },
+      "get_margin_contractreal": {
+        "signature": "get_margin_contractreal()",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用，对接金证集中，金证快订、云订柜台暂不支持该函数。",
+        "line": 6138,
+        "anchor": "get_margin_contractreal---实时合约流水查询",
+        "kind": "api"
+      },
+      "get_margin_asset": {
+        "signature": "get_margin_asset()",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 6206,
+        "anchor": "get_margin_asset---信用资产查询",
+        "kind": "api"
+      },
+      "get_assure_security_list": {
+        "signature": "get_assure_security_list()",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用，对接顶点HTS柜台暂不支持该函数。",
+        "line": 6267,
+        "anchor": "get_assure_security_list---担保券查询",
+        "kind": "api"
+      },
+      "get_margincash_open_amount": {
+        "signature": "get_margincash_open_amount(security, price=None, cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 6311,
+        "anchor": "get_margincash_open_amount---融资标的最大可买数量查询",
+        "kind": "api"
+      },
+      "get_margincash_close_amount": {
+        "signature": "get_margincash_close_amount(security, price=None, cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 6360,
+        "anchor": "get_margincash_close_amount---卖券还款标的最大可卖数量查询",
+        "kind": "api"
+      },
+      "get_marginsec_open_amount": {
+        "signature": "get_marginsec_open_amount(security, price=None, cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 6409,
+        "anchor": "get_marginsec_open_amount---融券标的最大可卖数量查询",
+        "kind": "api"
+      },
+      "get_marginsec_close_amount": {
+        "signature": "get_marginsec_close_amount(security, price=None, cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 6458,
+        "anchor": "get_marginsec_close_amount---买券还券标的最大可买数量查询",
+        "kind": "api"
+      },
+      "get_margin_entrans_amount": {
+        "signature": "get_margin_entrans_amount(security, cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 6507,
+        "anchor": "get_margin_entrans_amount---现券还券数量查询",
+        "kind": "api"
+      },
+      "get_enslo_security_info": {
+        "signature": "get_enslo_security_info(cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 6554,
+        "anchor": "get_enslo_security_info---融券信息查询",
+        "kind": "api"
+      },
+      "get_crdt_fund": {
+        "signature": "get_crdt_fund(cash_group=None)",
+        "mode": "该函数仅支持PTrade客户端可用，仅在两融交易模块可用。",
+        "line": 6608,
+        "anchor": "get_crdt_fund---可融资金信息查询",
+        "kind": "api"
+      },
+      "buy_open": {
+        "signature": "buy_open(contract, amount, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6662,
+        "anchor": "buy_open---多开",
+        "kind": "api"
+      },
+      "sell_close": {
+        "signature": "sell_close(contract, amount, limit_price=None, close_today=False)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6706,
+        "anchor": "sell_close---多平",
+        "kind": "api"
+      },
+      "sell_open": {
+        "signature": "sell_open(contract, amount, limit_price=None)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6752,
+        "anchor": "sell_open---空开",
+        "kind": "api"
+      },
+      "buy_close": {
+        "signature": "buy_close(contract, amount, limit_price=None, close_today=False)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6796,
+        "anchor": "buy_close---空平",
+        "kind": "api"
+      },
+      "get_margin_rate": {
+        "signature": "get_margin_rate(transaction_code)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 6844,
+        "anchor": "get_margin_rate--获取用户设置的保证金比例",
+        "kind": "api"
+      },
+      "get_instruments": {
+        "signature": "get_instruments(contract)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 6891,
+        "anchor": "get_instruments--获取合约信息",
+        "kind": "api"
+      },
+      "get_dominant_contract": {
+        "signature": "get_dominant_contract(contract, date=None)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 6947,
+        "anchor": "get_dominant_contract--获取主力合约代码",
+        "kind": "api"
+      },
+      "set_future_commission": {
+        "signature": "set_future_commission(transaction_code, commission)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 6997,
+        "anchor": "set_future_commission---设置期货手续费",
+        "kind": "api"
+      },
+      "set_margin_rate": {
+        "signature": "set_margin_rate(transaction_code, margin_rate)",
+        "mode": "该函数仅在回测模块可用",
+        "line": 7042,
+        "anchor": "set_margin_rate---设置期货保证金比例",
+        "kind": "api"
+      },
+      "get_MACD": {
+        "signature": "get_MACD(close, short=12, long=26, m=9)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7088,
+        "anchor": "get_macd---异同移动平均线",
+        "kind": "api"
+      },
+      "get_KDJ": {
+        "signature": "get_KDJ(high, low, close, n=9, m1=3, m2=3)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7140,
+        "anchor": "get_kdj---随机指标",
+        "kind": "api"
+      },
+      "get_RSI": {
+        "signature": "get_RSI(close, n=6)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7198,
+        "anchor": "get_rsi---相对强弱指标",
+        "kind": "api"
+      },
+      "get_CCI": {
+        "signature": "get_CCI(close, n=14)",
+        "mode": "该函数仅在回测、交易模块可用",
+        "line": 7240,
+        "anchor": "get_cci---顺势指标",
+        "kind": "api"
+      },
+      "log": {
+        "signature": "log(content)",
+        "mode": "该函数仅在回测、交易模块可用。",
+        "line": 7290,
+        "anchor": "log-日志记录",
+        "kind": "api"
+      },
+      "is_trade": {
+        "signature": "is_trade()",
+        "mode": "该函数仅在回测、交易模块可用。",
+        "line": 7336,
+        "anchor": "is_trade-业务代码场景判断",
+        "kind": "api"
+      },
+      "check_limit": {
+        "signature": "check_limit(security, query_date=None)",
+        "mode": "该函数在研究、回测、交易模块可用。",
+        "line": 7378,
+        "anchor": "check_limit---代码涨跌停状态判断",
+        "kind": "api"
+      },
+      "send_email": {
+        "signature": "send_email(send_email_info, get_email_info, smtp_code, info='', path='', subject='')",
+        "mode": "该函数仅在交易模块可用。",
+        "line": 7427,
+        "anchor": "send_email---发送邮箱信息",
+        "kind": "api"
+      },
+      "send_qywx": {
+        "signature": "send_qywx(corp_id, secret, agent_id, info='', path='', toparty='', touser='', totag='')",
+        "mode": "该函数仅在交易模块可用。",
+        "line": 7477,
+        "anchor": "send_qywx---发送企业微信信息",
+        "kind": "api"
+      },
+      "permission_test": {
+        "signature": "permission_test(account=None, end_date=None)",
+        "mode": "该函数仅在交易模块可用",
+        "line": 7535,
+        "anchor": "permission_test-权限校验",
+        "kind": "api"
+      },
+      "create_dir": {
+        "signature": "create_dir(user_path)",
+        "mode": "该函数在研究、回测、交易模块可用",
+        "line": 7583,
+        "anchor": "create_dir-创建文件路径",
+        "kind": "api"
+      },
+      "get_frequency": {
+        "signature": "get_frequency()",
+        "mode": "该函数在回测、交易模块可用",
+        "line": 7625,
+        "anchor": "get_frequency-获取当前业务代码的周期",
+        "kind": "api"
+      },
+      "get_business_type": {
+        "signature": "get_business_type()",
+        "mode": "该函数在回测、交易模块可用",
+        "line": 7662,
+        "anchor": "get_business_type---获取当前策略的业务类型",
+        "kind": "api"
+      },
+      "get_current_kline_count": {
+        "signature": "get_current_kline_count()",
+        "mode": "该函数在回测、交易、研究模块可用",
+        "line": 7716,
+        "anchor": "get_current_kline_count-获取股票业务当前时间的分钟bar数量",
+        "kind": "api"
+      },
+      "filter_stock_by_status": {
+        "signature": "filter_stock_by_status(stocks, filter_type=[\"ST\",\"HALT\",\"DELISTING\"], query_date=None)",
+        "mode": "该函数在回测、交易、研究模块可用",
+        "line": 7754,
+        "anchor": "filter_stock_by_status-过滤指定状态的股票代码",
+        "kind": "api"
+      },
+      "check_strategy": {
+        "signature": "check_strategy(strategy_content=None, strategy_path=None)",
+        "mode": "该函数在研究模块可用",
+        "line": 7806,
+        "anchor": "check_strategy-检查策略内容",
+        "kind": "api"
+      },
+      "fund_transfer": {
+        "signature": "fund_transfer(trans_direction, occur_balance, exchange_type=\"1\")",
+        "mode": "该函数仅在股票交易模块可用",
+        "line": 7960,
+        "anchor": "fund_transfer-资金调拨",
+        "kind": "api"
+      },
+      "market_fund_transfer": {
+        "signature": "market_fund_transfer(exchange_type, occur_balance)",
+        "mode": "该函数仅在股票交易模块可用",
+        "line": 8008,
+        "anchor": "market_fund_transfer-市场间资金调拨",
+        "kind": "api"
+      }
+    }
+  }
+}

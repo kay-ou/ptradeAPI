@@ -1,5 +1,7 @@
 # Utility Functions API
 
+> Version check: [API index](../api-index.md) · [four-version comparison](../versions/comparison.md). Verify version-specific behavior against its original document.
+
 This document details various auxiliary utility functions provided by the Ptrade platform, including logging, system interaction, communication, and permission management.
 
 ---

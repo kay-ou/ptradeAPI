@@ -1,5 +1,7 @@
 # Objects and Data Dictionary
 
+> Version check: [API index](../api-index.md) · [four-version comparison](../versions/comparison.md). Verify version-specific behavior against its original document.
+
 This document details the core objects (such as `g`, `context`, `Portfolio`, `Position`, `Order`) involved in the Ptrade API during strategy execution and their attributes, and provides data dictionaries for key fields.
 
 ---

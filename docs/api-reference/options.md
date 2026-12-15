@@ -1,5 +1,7 @@
 # 期权交易API
 
+> 版本核对：[API 名称索引](../api-index.md) · [四版本对照](../versions/comparison.md)。以下为功能参考，版本差异以对应原文为准。
+
 > 📖 **导航**: [API文档主页](README.md) | [股票交易](stock-trading.md) | [期货交易](futures.md) | [行情数据](market-data.md)
 
 本文档详细介绍了 Ptrade 平台中用于期权交易的各类API函数，包括合约查询、交易下单、备兑和行权等功能。

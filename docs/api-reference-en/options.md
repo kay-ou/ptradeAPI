@@ -1,5 +1,7 @@
 # Options Trading API
 
+> Version check: [API index](../api-index.md) · [four-version comparison](../versions/comparison.md). Verify version-specific behavior against its original document.
+
 > 📖 **Navigation**: [API Documentation Home](README.md) | [Stock Trading](stock-trading.md) | [Futures Trading](futures.md) | [Market Data](market-data.md)
 
 This document details various API functions for options trading on the Ptrade platform, including contract queries, trading orders, covered positions, and exercise functions.

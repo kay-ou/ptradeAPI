@@ -2,7 +2,7 @@
 
 > 📖 **导航**: [文档库主页](README.md) | [API参考](api-reference/) | [入门指南](getting-started/) | [版本对比](versions/)
 
-基于三个版本API文档整理的策略示例集合。
+基于四个版本API文档整理的策略示例集合。
 
 ## 📚 策略分类
 
@@ -79,40 +79,27 @@ def handle_data(context, data):
 ```
 
 #### 4. MACD策略
-**适用版本**: V016, V041 (内置MACD函数) / V005 (手动计算)
+**适用版本**: 社区 V005、国盛 V016、东莞 V041、山西 V03.000 均列出内置 MACD。
 
-**V016/V041版本 (使用内置函数)**:
+**使用内置函数**：传入收盘价数组，返回 DIF、DEA、MACD 三个数组。
+
 ```python
 def initialize(context):
     g.security = '600570.SS'
     set_universe(g.security)
 
 def handle_data(context, data):
-    security = g.security
-    
-    # 使用内置MACD函数
-    macd_data = get_MACD(security, 12, 26, 9)
-    
-    if macd_data:
-        dif = macd_data['DIF'][-1]
-        dea = macd_data['DEA'][-1]
-        
-        cash = context.portfolio.cash
-        
-        # DIF上穿DEA，买入信号
-        if dif > dea and len(macd_data['DIF']) > 1:
-            if macd_data['DIF'][-2] <= macd_data['DEA'][-2]:
-                order_value(security, cash)
-                log.info("MACD买入信号: %s" % security)
-        
-        # DIF下穿DEA，卖出信号
-        elif dif < dea and get_position(security).amount > 0:
-            if len(macd_data['DIF']) > 1 and macd_data['DIF'][-2] >= macd_data['DEA'][-2]:
-                order_target(security, 0)
-                log.info("MACD卖出信号: %s" % security)
+    history = get_history(100, '1d', field='close', security_list=g.security)
+    dif, dea, macd = get_MACD(history['close'].values, 12, 26, 9)
+    if len(dif) < 2:
+        return
+    if dif[-1] > dea[-1] and dif[-2] <= dea[-2]:
+        order_value(g.security, context.portfolio.cash)
+    elif dif[-1] < dea[-1] and dif[-2] >= dea[-2]:
+        order_target(g.security, 0)
 ```
 
-**V005版本 (手动计算)**:
+**手动计算示例（教学用途，非 V005 的接口限制）**：
 ```python
 def f_expma(N, m, EXPMA1, price):
     a = m/(N+1)
@@ -136,12 +123,12 @@ def initialize(context):
 
 def handle_data(context, data):
     security = g.security
-    close_price = get_history(2, '1d', field='close', security_list=[security])
+    close_price = get_history(2, '1d', field='close', security_list=security)
     
     global init_price, EXPMA12_1, EXPMA26_1, DIF1, DEA1
     
     if init_price is None:
-        init_price = close_price[security].mean()
+        init_price = close_price['close'].mean()
         EXPMA12_1 = init_price
         EXPMA26_1 = init_price
         DIF1 = init_price
@@ -151,7 +138,7 @@ def handle_data(context, data):
     N1, N2, N3 = 12, 26, 9
     
     EXPMA12_2, EXPMA26_2, DIF2, DEA2, BAR2 = macd(
-        N1, N2, N3, m, EXPMA12_1, EXPMA26_1, DEA1, close_price[security][-1])
+        N1, N2, N3, m, EXPMA12_1, EXPMA26_1, DEA1, close_price['close'].iloc[-1])
     
     current_price = data[security].price
     cash = context.portfolio.cash
@@ -519,5 +506,5 @@ def handle_data(context, data):
 
 ---
 
-> **更新**: 基于三个版本的实际API差异整理
+> **更新**: 基于四个版本的实际API差异整理
 > **来源**: 官方文档和社区贡献

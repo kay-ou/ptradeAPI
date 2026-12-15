@@ -1,5 +1,7 @@
 # Futures Trading API
 
+> Version check: [API index](../api-index.md) · [four-version comparison](../versions/comparison.md). Verify version-specific behavior against its original document.
+
 > 📖 **Navigation**: [API Documentation Home](README.md) | [Stock Trading](stock-trading.md) | [Options Trading](options.md) | [Market Data](market-data.md)
 
 This document details API functions for futures trading on the Ptrade platform, including opening/closing positions, settings, and queries.

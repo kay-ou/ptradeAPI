@@ -1,5 +1,7 @@
 # Market Data API
 
+> Version check: [API index](../api-index.md) · [four-version comparison](../versions/comparison.md). Verify version-specific behavior against its original document.
+
 > 📖 **Navigation**: [API Documentation Home](README.md) | [Stock Trading](stock-trading.md) | [Technical Indicators](technical-indicators.md) | [Stock Information](stock-info.md)
 
 This documentation details API functions for obtaining various market data, including historical K-lines, real-time snapshots, and Level-2 tick-by-tick and time-sharing data.

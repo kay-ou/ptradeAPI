@@ -1,5 +1,7 @@
 # 策略引擎框架
 
+> 版本核对：[API 名称索引](../api-index.md) · [四版本对照](../versions/comparison.md)。以下为功能参考，版本差异以对应原文为准。
+
 本文档详细介绍了 Ptrade 策略引擎的业务流程框架和核心回调函数，帮助您理解策略的生命周期和事件驱动机制。
 
 ## 业务流程框架
@@ -30,7 +32,7 @@ Ptrade 量化引擎以**事件驱动**为基础，通过一系列预定义的函
     -   **定时函数**: `run_daily`, `run_interval`
     -   **其他**: `get_trading_day`, `get_all_trades_days`, `get_trade_days`, `convert_position_from_csv`, `get_user_name`, `is_trade`, `get_research_path`, `permission_test`, `get_margin_rate`, `create_dir`
 -   **参数**:
-    -   `context`: [Context对象](objects.md#Context)，用于存储和传递策略上下文信息。
+    -   `context`: [Context对象](objects.md#context---上下文对象)，用于存储和传递策略上下文信息。
 -   **返回**: `None`
 
 ### `before_trading_start(context, data)`
@@ -41,7 +43,7 @@ Ptrade 量化引擎以**事件驱动**为基础，通过一系列预定义的函
     -   **交易**: 启动时立即执行一次，之后每个交易日 09:10 (默认) 执行。
 -   **注意事项**: 在交易模式下，09:10 前调用实时行情接口可能获取到旧数据。
 -   **参数**:
-    -   `context`: [Context对象](objects.md#Context)。
+    -   `context`: [Context对象](objects.md#context---上下文对象)。
     -   `data`: 保留字段，暂无数据。
 -   **返回**: `None`
 
@@ -52,8 +54,8 @@ Ptrade 量化引擎以**事件驱动**为基础，通过一系列预定义的函
     -   **日线**: 每天 15:00 (回测) 或 14:50 (交易，可配置) 调用一次。
     -   **分钟**: 每个分钟 K 线结束后调用一次 (09:31-15:00)。
 -   **参数**:
-    -   `context`: [Context对象](objects.md#Context)。
-    -   `data`: 一个字典，key 为证券代码，value 为该周期的 [SecurityUnitData对象](objects.md#SecurityUnitData)。
+    -   `context`: [Context对象](objects.md#context---上下文对象)。
+    -   `data`: 一个字典，key 为证券代码，value 为该周期的 [SecurityUnitData对象](objects.md)。
 -   **返回**: `None`
 
 ### `after_trading_end(context, data)`
@@ -65,7 +67,7 @@ Ptrade 量化引擎以**事件驱动**为基础，通过一系列预定义的函
     -   保存当日策略状态，为次日做准备。
     -   生成当日交易报告。
 -   **参数**:
-    -   `context`: [Context对象](objects.md#Context)。
+    -   `context`: [Context对象](objects.md#context---上下文对象)。
     -   `data`: 保留字段，暂无数据。
 -   **返回**: `None`
 
@@ -79,7 +81,7 @@ Ptrade 量化引擎以**事件驱动**为基础，通过一系列预定义的函
     -   L2 行情数据需额外开通。
     -   如果策略逻辑执行时间超过 3 秒，中间的 Tick 数据会被丢弃。
 -   **参数**:
-    -   `context`: [Context对象](objects.md#Context)。
+    -   `context`: [Context对象](objects.md#context---上下文对象)。
     -   `data`: 包含 `order`, `tick`, `transaction` 的字典。
 -   **返回**: `None`
 
@@ -89,7 +91,7 @@ Ptrade 量化引擎以**事件驱动**为基础，通过一系列预定义的函
 -   **使用场景**: 仅在交易模块可用。
 -   **注意事项**: 在此函数内下单需小心处理，避免造成无限循环委托。
 -   **参数**:
-    -   `context`: [Context对象](objects.md#Context)。
+    -   `context`: [Context对象](objects.md#context---上下文对象)。
     -   `order_list`: 变化的委托单列表，每个元素是一个包含委托信息的字典。
 -   **返回**: `None`
 
@@ -99,7 +101,7 @@ Ptrade 量化引擎以**事件驱动**为基础，通过一系列预定义的函
 -   **使用场景**: 仅在交易模块可用。
 -   **注意事项**: 同 `on_order_response`，需注意避免循环下单。
 -   **参数**:
-    -   `context`: [Context对象](objects.md#Context)。
+    -   `context`: [Context对象](objects.md#context---上下文对象)。
     -   `trade_list`: 变化的成交单列表，每个元素是一个包含成交信息的字典。
 -   **返回**: `None`
 
@@ -114,7 +116,7 @@ Ptrade 量化引擎以**事件驱动**为基础，通过一系列预定义的函
     -   只能在 `initialize()` 中调用。
     -   可以注册多个不同的定时任务。
 -   **参数**:
-    -   `context`: [Context对象](objects.md#Context)。
+    -   `context`: [Context对象](objects.md#context---上下文对象)。
     -   `func`: 要执行的函数，该函数必须接收 `context` 作为参数。
     -   `time` (str): "HH:MM" 格式的时间字符串。
 
@@ -127,6 +129,6 @@ Ptrade 量化引擎以**事件驱动**为基础，通过一系列预定义的函
     -   最小间隔为 3 秒。
     -   多个 `run_interval` 会以多线程方式并行运行，需注意逻辑间的同步问题。
 -   **参数**:
-    -   `context`: [Context对象](objects.md#Context)。
+    -   `context`: [Context对象](objects.md#context---上下文对象)。
     -   `func`: 要执行的函数，该函数必须接收 `context` 作为参数。
     -   `seconds` (int): 时间间隔（秒）。

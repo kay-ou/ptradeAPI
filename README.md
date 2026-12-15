@@ -20,15 +20,15 @@
 
 Ptrade is a quantitative trading API platform developed by Hundsun Electronics, adopted and customized by multiple securities firms. This project organizes complete documentation for four main versions, including:
 
-- **Shanxi Securities version** (PBOXQT1.0V202202.03.000) - Latest full-featured version
-- **Dongguan Securities version** (PBOXQT1.0V202202.01.041) - Latest feature version
-- **Guosheng Securities version** (PBOXQT1.0V202202.01.016) - Stable standard version
-- **Community-maintained version** (PBOXQT1.0V202202.00.005) - Community-enhanced version
+- **Shanxi Securities version** (PBOXQT1.0V202202.03.000)
+- **Dongguan Securities version** (PBOXQT1.0V202202.01.041)
+- **Guosheng Securities version** (PBOXQT1.0V202202.01.016)
+- **Community-maintained version** (PBOXQT1.0V202202.00.005)
 
 ## ✨ Project Features
 
 ### 📊 Version Comparison Based on Actual API Documentation
-- Discover technical differences by comparing real API documentation of three versions
+- Discover technical differences by comparing real API documentation of four versions
 - Detailed analysis of specific differences in function calls and return values
 - Provide upgrade guides and compatibility recommendations
 
@@ -52,14 +52,14 @@ Ptrade is a quantitative trading API platform developed by Hundsun Electronics, 
 ### 1. Choose Your Version
 Select the corresponding version based on your brokerage environment:
 
-| Brokerage | Version | Features | Recommended Use |
-|-----------|---------|----------|----------------|
-| **Shanxi Securities** | V202 | Full features, latest version, Python 3.11 | Professional trading, complete API needs |
-| **Dongguan Securities** | V041 | Latest features, full support | Professional trading, requires latest features |
-| **Guosheng Securities** | V016 | Stable and reliable, standard features | Production environment, pursuing stability |
-| **Community-maintained** | V005 | Learning-friendly, rich examples | Learning research, feature exploration |
+| Brokerage | Archived version |
+|---|---|
+| Shanxi Securities | PBOXQT1.0V202202.03.000 |
+| Dongguan Securities | PBOXQT1.0V202202.01.041 |
+| Guosheng Securities | PBOXQT1.0V202202.01.016 |
+| Community | PBOXQT1.0V202202.00.005 |
 
-👉 **Unsure which to choose?** Check the [Version Selection Guide](docs/getting-started/README.md) or [Detailed Version Comparison](docs/versions/version-comparison-table.md)
+👉 **Unsure which to choose?** Check the [Version Selection Guide](docs/getting-started/README.md) or [Detailed Version Comparison](docs/versions/comparison.md)
 
 ### 2. Choose Your Entry Point Based on Your Needs
 
@@ -76,7 +76,7 @@ Select the corresponding version based on your brokerage environment:
 #### ⚖️ I need to compare version differences
 - [🔍 Version Difference Comparison](docs/version-differences.md) - Main technical difference analysis
 - [📊 Version Details](docs/versions/) - Complete version feature comparison and selection guide
-- [📄 Original Documentation](docs/original/) - Complete original API documentation for all three versions
+- [📄 Original Documentation](docs/original/) - Complete original API documentation for all four versions
 
 #### ❓ I encountered a problem
 - [🔧 Advanced Features and FAQ](docs/advanced/) - Common questions, support libraries, version changes, etc.
@@ -87,6 +87,7 @@ Select the corresponding version based on your brokerage environment:
 ```
 docs/
 ├── README.md              # 📚 Documentation library main entry
+├── api-index.md           # API name / version index
 ├── getting-started/       # 🎓 Getting started guide
 │   ├── README.md          # Getting started navigation
 │   ├── quick-start.md     # Quick start
@@ -102,7 +103,8 @@ docs/
 ├── industry-concept-data.md # 📊 Industry concept classification data
 ├── versions/              # ⚖️ Version information and comparison
 │   ├── README.md          # Version selection guide
-│   ├── version-comparison-table.md # Feature comparison table
+│   ├── api-inventory.json # Generated version inventory
+│   ├── comparison.md # Feature comparison table
 │   └── ...               # Other version documents
 ├── version-differences.md # 🔍 Version difference comparison
 ├── original/              # 📄 Original documentation
@@ -116,28 +118,14 @@ docs/
     └── ...               # Other advanced documents
 ```
 
-## 🔍 Key Findings
+## 🔍 Verified Version Differences
 
-### Critical Technical Differences
-By comparing the actual API documentation of the three versions, we found the following important differences:
+- All four archived versions document string `Order.status` and built-in MACD, KDJ, RSI and CCI indicators.
+- Multi-stock history/price containers and `is_dict` parameters differ by version and Python environment.
+- API spelling, allowed calling stages and financial query parameters require version-specific checks.
+- Where declarations and examples conflict, the comparison preserves the uncertainty.
 
-#### 1. Order Status Field Type Change ⚠️ (Most Important)
-```python
-# V005: int type
-if order.status == 8:
-
-# V016/V041: str type
-if order.status == '8':
-```
-
-#### 2. Version-Exclusive Features
-- **V005 exclusive**: WeChat Work push, fund transfer, email settings
-- **V016 missing**: WeChat Work, convertible bond dedicated interfaces, margin trading information query
-- **V041 most complete**: Includes all new features and latest field updates
-
-#### 3. Technical Indicator Support
-- **V005**: Need to manually calculate MACD and other indicators
-- **V016/V041**: Built-in `get_MACD()`, `get_KDJ()`, `get_RSI()`, `get_CCI()`
+Use the [API name index](docs/api-index.md) for signatures and original sections, and the [four-version comparison](docs/versions/comparison.md) for behavioral differences.
 
 ## 📖 Usage Guide
 
@@ -184,6 +172,6 @@ This project uses the MIT License - see the [LICENSE](LICENSE) file for details
 
 ---
 
-> **Last updated**: December 2024
+> **Last updated**: December 2026
 > **Maintenance status**: Actively maintained
-> **Documentation version**: Based on actual API documentation collation of three main versions
+> **Documentation version**: Based on actual API documentation collation of four main versions
