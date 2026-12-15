@@ -18,8 +18,8 @@ description: "编写、修改或审查将在券商 Ptrade 中运行的策略及�
 ## 编写前的约束
 
 - 每个使用的 API 都要核对名称、参数名和顺序、默认值、返回结构、研究/回测/交易适用性、允许调用的回调阶段。优化不得重命名历史拼写或改变这些契约。
-- 区分平台策略 Python 与 SimTradeLab 框架 Python。国盛 V016、东莞 V041 按 Python 3.5 编写；其他版本依据对应原文和实际环境。未确认版本时使用 3.5 兼容语法，不使用 f-string、变量注解、海象运算符等新语法。
-- 不新增未经目标文档确认可用的模块。默认禁止 `os`、`sys`、`io`、`subprocess`、`shutil`、`socket`、`http`、`urllib`、`ctypes`、`signal`、`importlib`、`runpy`、`code`、`codeop`；其中东莞的 `os/sys` 已被真实平台拒绝。其余是保守执行基线，不能据此声称每个券商都逐项实测过。
+- 区分平台策略 Python 与 本地框架 Python。国盛 V016、东莞 V041 按 Python 3.5 编写；其他版本依据对应原文和实际环境。未确认版本时使用 3.5 兼容语法，不使用 f-string、变量注解、海象运算符等新语法。
+- 不新增未经目标文档确认可用的模块。默认禁止 `os`、`sys`、`io`、`subprocess`、`shutil`、`socket`、`http`、`urllib`、`ctypes`、`signal`、`importlib`、`runpy`、`code`、`codeop`。该清单是保守检查基线，具体可用模块以目标券商文档为准。
 - 不通过 `__import__`、`eval`、`exec`、动态加载或反射绕过模块限制。优先直接调用文档中的 API，让静态检查能追踪；不能用动态分派掩盖未知接口。
 - 使用注入的 `g`、`log` 和文档定义的回调。需要文件路径时使用 `get_research_path()` 等平台 API，不用 `os` 或硬编码 Windows/Linux 路径。不要为获取 Python 版本而导入 `sys`。
 - 对行情显式指定字段，区分股票字符串与单元素列表。DataFrame 判空使用 `is None`/`.empty`，不使用模糊真值判断。
